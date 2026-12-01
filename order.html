@@ -682,7 +682,8 @@
   </aside>
 
   <script>
-    // Configure live payment links here to activate instant card checkout per plan.
+    // Flip ORDERING_ENABLED to true when ready to accept live card payments.
+    const ORDERING_ENABLED = false;
     const STRIPE_PAYMENT_LINKS = {
       ra: 'https://buy.stripe.com/7sY9ASchMgIRf4ngoT3oA00',
       llc: 'https://buy.stripe.com/eVq00iftYfENf4negL3oA01',
@@ -1079,7 +1080,7 @@
       const planKey = orderState.plan;
       const liveLink = (STRIPE_PAYMENT_LINKS[planKey] || '').trim();
 
-      if (liveLink && /^https:\/\//i.test(liveLink)) {
+      if (ORDERING_ENABLED && liveLink && /^https:\/\//i.test(liveLink)) {
         const sep = liveLink.includes('?') ? '&' : '?';
         const target = orderState.email.trim()
           ? `${liveLink}${sep}prefilled_email=${encodeURIComponent(orderState.email.trim())}`
