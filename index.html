@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>National Corporate Registry — 50-State Registered Agent &amp; Business Compliance</title>
-  <meta name="description" content="National Corporate Registry provides 50-state Registered Agent coverage, automated LLC &amp; corporation formation, annual report compliance, and digital business mailrooms." />
+  <meta name="description" content="50-state Registered Agent service, business formation, annual report compliance, and virtual business addresses." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -32,7 +32,6 @@
     }
     a { color: inherit; text-decoration: none; }
 
-    /* Top Status Bar */
     .status-bar {
       background: var(--text);
       color: #ffffff;
@@ -51,7 +50,6 @@
       display: inline-block;
     }
 
-    /* Navigation */
     header {
       position: sticky; top: 0; z-index: 40;
       background: rgba(255,255,255,0.95);
@@ -77,7 +75,6 @@
     nav a:hover { color: var(--emerald); }
     .nav-actions { display: flex; align-items: center; gap: 10px; }
 
-    /* Buttons */
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       padding: 10px 18px; border-radius: 10px;
@@ -89,7 +86,6 @@
     .btn-secondary { background: var(--mint-bg); color: var(--emerald); border-color: var(--emerald); }
     .btn-secondary:hover { background: #e8fbf5; }
 
-    /* Hero */
     .hero {
       max-width: 1160px; margin: 0 auto;
       padding: 72px 24px 56px;
@@ -116,7 +112,6 @@
     }
     .trust-strip span strong { color: var(--text); }
 
-    /* Hero Card */
     .hero-card {
       background: var(--bg);
       border: 1px solid var(--border);
@@ -137,7 +132,6 @@
     .check-list li { display: flex; align-items: flex-start; gap: 8px; }
     .check-icon { color: var(--emerald); font-weight: 700; }
 
-    /* Sections */
     section { padding: 64px 24px; }
     .alt-bg { background: var(--rail); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
     .container { max-width: 1160px; margin: 0 auto; }
@@ -146,7 +140,6 @@
     .section-head p { color: var(--muted); font-size: 15.5px; }
 
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
     .card {
       background: var(--bg);
       border: 1px solid var(--border);
@@ -166,22 +159,20 @@
     .price { font-size: 24px; font-weight: 700; color: var(--text); margin-top: 6px; }
     .price span { font-size: 13px; font-weight: 500; color: var(--muted); }
 
-    /* Contact / Partner Box */
-    .partner-banner {
+    .contact-banner {
       background: var(--text); color: #ffffff;
       border-radius: var(--radius); padding: 36px;
       display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 28px; align-items: center;
     }
-    .partner-banner p { color: #c7ccd1; font-size: 14.5px; margin-top: 8px; }
-    .partner-meta {
+    .contact-banner p { color: #c7ccd1; font-size: 14.5px; margin-top: 8px; }
+    .contact-meta {
       background: rgba(255,255,255,0.06);
       border: 1px solid rgba(255,255,255,0.14);
       border-radius: 12px; padding: 18px; font-size: 13.5px;
       display: grid; gap: 8px;
     }
-    .partner-meta strong { color: var(--mint-accent); }
+    .contact-meta strong { color: var(--mint-accent); }
 
-    /* Footer */
     footer {
       border-top: 1px solid var(--border);
       padding: 36px 24px;
@@ -192,7 +183,6 @@
       display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px;
     }
 
-    /* Floating Ask AI Button & Sidecar Drawer */
     .ask-ai-fab {
       position: fixed; right: 24px; bottom: 24px; z-index: 60;
       background: var(--emerald); color: #fff;
@@ -231,7 +221,7 @@
     }
 
     @media (max-width: 900px) {
-      .hero, .grid-3, .grid-2, .partner-banner { grid-template-columns: 1fr; }
+      .hero, .grid-3, .contact-banner { grid-template-columns: 1fr; }
       nav { display: none; }
     }
   </style>
@@ -240,7 +230,7 @@
 
   <div class="status-bar">
     <span class="status-dot"></span>
-    <span><strong>50-State Registered Agent &amp; Corporate Filing Platform</strong> · Instant SOP Document Delivery · API &amp; Partner Ready</span>
+    <span><strong>50-State Registered Agent &amp; Business Compliance</strong> · Simple Flat Pricing · Privacy First</span>
   </div>
 
   <header>
@@ -251,13 +241,12 @@
       </a>
       <nav>
         <a href="#services">Services</a>
-        <a href="#how-it-works">How It Works</a>
         <a href="#pricing">Pricing</a>
-        <a href="#partners">Partners &amp; API</a>
+        <a href="#contact">Contact</a>
       </nav>
       <div class="nav-actions">
-        <a href="mailto:ops@nationalcorporateregistry.com?subject=Client%20Portal%20Access" class="btn btn-secondary">Client Portal</a>
-        <a href="#contact" class="btn btn-primary">Get Started</a>
+        <a href="mailto:ops@nationalcorporateregistry.com?subject=Client%20Portal%20Access" class="btn btn-secondary">Client Login</a>
+        <a href="#pricing" class="btn btn-primary">Get Started</a>
       </div>
     </div>
   </header>
@@ -265,45 +254,45 @@
   <main>
     <section class="hero">
       <div>
-        <div class="pill">50-State Coverage · Automated Compliance · Clear Flat Pricing</div>
-        <h1>Registered Agent &amp; Corporate Filings Built for Speed and Privacy.</h1>
-        <p>National Corporate Registry helps LLCs, corporations, and growing businesses stay compliant across all 50 states—with same-day Service of Process (SOP) scanning, automated annual report tracking, and digital business mailrooms.</p>
+        <div class="pill">All 50 States + D.C. · Clear Annual Rates</div>
+        <h1>Registered Agent &amp; Business Filings Made Simple.</h1>
+        <p>Keep your business in good standing across all 50 states. We receive your official state mail, protect your personal address, and keep your company compliant year-round.</p>
         <div class="hero-cta">
-          <a href="#pricing" class="btn btn-primary">View 50-State Plans</a>
-          <a href="#partners" class="btn btn-secondary">Partner &amp; API Desk</a>
+          <a href="#pricing" class="btn btn-primary">View Plans</a>
+          <a href="#contact" class="btn btn-secondary">Contact Us</a>
         </div>
         <div class="trust-strip">
-          <span><strong>50 States + DC</strong> Statutory Coverage</span>
-          <span><strong>Same-Day</strong> Digital SOP Scans</span>
-          <span><strong>Zero Hidden Fees</strong> Flat Annual Rates</span>
+          <span><strong>50 States + D.C.</strong> Coverage</span>
+          <span><strong>Same-Day</strong> Document Delivery</span>
+          <span><strong>Flat Rates</strong> No Hidden Fees</span>
         </div>
       </div>
 
       <div class="hero-card">
-        <h3>Unified Compliance Dashboard</h3>
-        <div class="sub">One clean portal for all your entities, deadlines, and official state notices.</div>
+        <h3>Everything in One Place</h3>
+        <div class="sub">Simple coverage for single companies or multi-state portfolios.</div>
         <div class="stat-grid">
           <div class="stat-box">
             <div class="num">50</div>
-            <div class="lbl">U.S. Jurisdictions</div>
+            <div class="lbl">U.S. States Covered</div>
           </div>
           <div class="stat-box">
-            <div class="num">&lt; 2 hrs</div>
-            <div class="lbl">Target SOP Scan Alert</div>
+            <div class="num">Same Day</div>
+            <div class="lbl">Notice Delivery</div>
           </div>
           <div class="stat-box">
             <div class="num">24/7</div>
-            <div class="lbl">Encrypted Document Vault</div>
+            <div class="lbl">Online Document Access</div>
           </div>
           <div class="stat-box">
-            <div class="num">100%</div>
-            <div class="lbl">Transparent Flat Pricing</div>
+            <div class="num">$99/yr</div>
+            <div class="lbl">Flat Registered Agent</div>
           </div>
         </div>
         <ul class="check-list">
-          <li><span class="check-icon">✓</span><span>Privacy-first registered office addresses kept off public home records</span></li>
-          <li><span class="check-icon">✓</span><span>Automated annual report &amp; franchise tax deadline alerts</span></li>
-          <li><span class="check-icon">✓</span><span>Direct webhook &amp; REST API integration for enterprise portfolios</span></li>
+          <li><span class="check-icon">✓</span><span>Keep your home address off public state records</span></li>
+          <li><span class="check-icon">✓</span><span>Receive state notices and legal mail securely online</span></li>
+          <li><span class="check-icon">✓</span><span>Stay ahead of annual report and renewal deadlines</span></li>
         </ul>
       </div>
     </section>
@@ -311,117 +300,90 @@
     <section id="services" class="alt-bg">
       <div class="container">
         <div class="section-head">
-          <h2>Core Business Services</h2>
-          <p>Everything your business needs to form cleanly, receive official legal notices reliably, and stay in good standing every year.</p>
+          <h2>Our Services</h2>
+          <p>Reliable nationwide business services designed to save you time and protect your privacy.</p>
         </div>
         <div class="grid-3">
           <div class="card">
-            <span class="card-tag">50-State Statutory</span>
-            <h3>Registered Agent Service</h3>
-            <p>Maintain a compliant physical office during business hours in every state where you operate, with instant encrypted PDF uploads for every Service of Process and state notice.</p>
+            <span class="card-tag">50-State Coverage</span>
+            <h3>Registered Agent</h3>
+            <p>A compliant registered office in every state where you do business, with fast online delivery of official state notices and legal documents.</p>
           </div>
           <div class="card">
-            <span class="card-tag">Guided Intake</span>
+            <span class="card-tag">Start Clean</span>
             <h3>LLC &amp; Corporate Formation</h3>
-            <p>Plain-English intake for domestic LLCs, corporations, foreign qualifications, EIN registration prep, and Statements of Change across all 50 states.</p>
+            <p>Form a new LLC or corporation, register in additional states, or switch your Registered Agent quickly and easily.</p>
           </div>
           <div class="card">
-            <span class="card-tag">Never Miss a Deadline</span>
-            <h3>Annual Reports &amp; Good Standing</h3>
-            <p>Automated state-by-state calendar monitoring, annual report preparation, and Certificate of Good Standing retrieval so your company never risks administrative dissolution.</p>
+            <span class="card-tag">Good Standing</span>
+            <h3>Annual Reports &amp; Filings</h3>
+            <p>Never miss a state filing deadline. Keep your business active and in good standing every year.</p>
           </div>
           <div class="card">
-            <span class="card-tag">CMRA Mailroom</span>
+            <span class="card-tag">Business Mail</span>
             <h3>Virtual Business Address</h3>
-            <p>Dedicated commercial business street addresses with online USPS Form 1583 onboarding, mail scanning, forwarding, and cloud archiving.</p>
+            <p>Use a commercial street address for your company and view or forward your business mail online anytime.</p>
           </div>
           <div class="card">
-            <span class="card-tag">Transportation &amp; Specialty</span>
-            <h3>FMCSA BOC-3 &amp; Business Licensing</h3>
-            <p>Nationwide blanket process agent coverage for interstate carriers and brokers, plus municipal business license and UCC-1/3 compliance workflows.</p>
+            <span class="card-tag">Specialty Filings</span>
+            <h3>BOC-3 &amp; Business Licensing</h3>
+            <p>Nationwide process agent coverage for carriers and brokers, plus ongoing business license support.</p>
           </div>
           <div class="card">
-            <span class="card-tag">Privacy Shield</span>
-            <h3>Executive Privacy &amp; Record Monitoring</h3>
-            <p>Keep personal residential addresses out of public business filings and monitor corporate records for unauthorized changes or data broker exposure.</p>
+            <span class="card-tag">Privacy</span>
+            <h3>Business Privacy Protection</h3>
+            <p>Keep personal contact information out of public corporate filings and protect your company records.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="how-it-works">
-      <div class="container">
-        <div class="section-head">
-          <h2>How It Works</h2>
-          <p>Simple, transparent steps with zero legalese.</p>
-        </div>
-        <div class="grid-3">
-          <div class="card">
-            <span class="card-tag">Step 1</span>
-            <h3>Pick Your States &amp; Services</h3>
-            <p>Choose single-state or multi-state Registered Agent coverage, formation prep, or ongoing annual report compliance in one plain-English form.</p>
-          </div>
-          <div class="card">
-            <span class="card-tag">Step 2</span>
-            <h3>Instant Portal &amp; Address Setup</h3>
-            <p>Receive your dedicated registered office details, compliance calendar, and encrypted document vault inside your National Corporate Registry dashboard.</p>
-          </div>
-          <div class="card">
-            <span class="card-tag">Step 3</span>
-            <h3>Automated Alerts &amp; Scans</h3>
-            <p>Every official state letter or legal notice is scanned, indexed, and delivered straight to your inbox and portal—with zero third-party spam.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="pricing" class="alt-bg">
+    <section id="pricing">
       <div class="container">
         <div class="section-head">
           <h2>Simple, Predictable Pricing</h2>
-          <p>No surprise renewal spikes or hidden mail-scanning markups.</p>
+          <p>Straightforward rates with no surprise renewal increases.</p>
         </div>
         <div class="grid-3">
           <div class="card">
             <span class="card-tag">Most Popular</span>
             <h3>Registered Agent</h3>
             <div class="price">$99 <span>/ year per state</span></div>
-            <p>Physical registered office, same-day SOP PDF scanning, compliance calendar alerts, and encrypted vault access.</p>
+            <p>Physical registered office, same-day document delivery, deadline reminders, and online document access.</p>
             <a href="mailto:ops@nationalcorporateregistry.com?subject=Registered%20Agent%20Enrollment" class="btn btn-primary" style="margin-top:auto;">Start Coverage</a>
           </div>
           <div class="card">
-            <span class="card-tag">Turnkey Launch</span>
+            <span class="card-tag">New Business</span>
             <h3>LLC Formation + 1-Yr RA</h3>
-            <div class="price">$149 <span>+ state filing fee</span></div>
-            <p>Complete LLC formation prep, 1 full year of Registered Agent service, operating agreement template, and compliance reminders.</p>
+            <div class="price">$149 <span>+ state fee</span></div>
+            <p>Complete LLC formation service, one full year of Registered Agent coverage, and annual deadline reminders.</p>
             <a href="mailto:ops@nationalcorporateregistry.com?subject=LLC%20Formation%20Inquiry" class="btn btn-secondary" style="margin-top:auto;">Form Your Entity</a>
           </div>
           <div class="card">
             <span class="card-tag">Multi-Entity</span>
-            <h3>Enterprise &amp; Portfolio Desk</h3>
+            <h3>Enterprise Portfolios</h3>
             <div class="price">Custom <span>volume pricing</span></div>
-            <p>Dedicated account management, bulk Statement of Change onboarding, and REST API / webhook access for 10+ entities.</p>
-            <a href="mailto:ops@nationalcorporateregistry.com?subject=Enterprise%20Portfolio%20Inquiry" class="btn btn-secondary" style="margin-top:auto;">Contact Operations</a>
+            <p>Dedicated support and streamlined onboarding for businesses managing 10 or more entities across multiple states.</p>
+            <a href="mailto:ops@nationalcorporateregistry.com?subject=Enterprise%20Portfolio%20Inquiry" class="btn btn-secondary" style="margin-top:auto;">Contact Us</a>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="partners">
+    <section id="contact" class="alt-bg">
       <div class="container">
-        <div class="partner-banner" id="contact">
+        <div class="contact-banner">
           <div>
-            <span class="card-tag" style="background:rgba(0,199,152,0.16); border-color:rgba(0,199,152,0.4); color:#00c798;">Wholesale &amp; API Integrations</span>
-            <h2 style="font-size:26px; margin-top:12px; letter-spacing:-0.02em;">Partner Operations &amp; Vendor Verification Desk</h2>
-            <p>National Corporate Registry operates an API-driven multi-state fulfillment platform with automated webhook SOP ingestion, Stripe Merchant-of-Record billing, and strict client-data isolation. For wholesale partner onboarding, API sandboxes, or vendor verification, contact our operations desk directly.</p>
+            <span class="card-tag" style="background:rgba(0,199,152,0.16); border-color:rgba(0,199,152,0.4); color:#00c798;">Get In Touch</span>
+            <h2 style="font-size:26px; margin-top:12px; letter-spacing:-0.02em;">Ready to Get Started?</h2>
+            <p>Questions about 50-state Registered Agent coverage, new business formations, or multi-entity accounts? Reach out to our team directly.</p>
           </div>
-          <div class="partner-meta">
-            <div><strong>Operating Entity:</strong> Apex Compliance &amp; Data Services LLC</div>
-            <div><strong>DBA Brand:</strong> National Corporate Registry</div>
-            <div><strong>Jurisdiction:</strong> Texas LLC (File #6000063828)</div>
-            <div><strong>Partner Desk:</strong> <a href="mailto:ops@nationalcorporateregistry.com" style="text-decoration:underline;">ops@nationalcorporateregistry.com</a></div>
-            <div><strong>Billing Desk:</strong> <a href="mailto:billing@nationalcorporateregistry.com" style="text-decoration:underline;">billing@nationalcorporateregistry.com</a></div>
-            <div><strong>Operations Line:</strong> (945) 347-6943</div>
+          <div class="contact-meta">
+            <div><strong>Brand:</strong> National Corporate Registry</div>
+            <div><strong>Operated By:</strong> Apex Compliance &amp; Data Services LLC</div>
+            <div><strong>Email:</strong> <a href="mailto:ops@nationalcorporateregistry.com" style="text-decoration:underline;">ops@nationalcorporateregistry.com</a></div>
+            <div><strong>Billing:</strong> <a href="mailto:billing@nationalcorporateregistry.com" style="text-decoration:underline;">billing@nationalcorporateregistry.com</a></div>
+            <div><strong>Phone:</strong> (945) 347-6943</div>
           </div>
         </div>
       </div>
@@ -431,8 +393,8 @@
   <footer>
     <div class="footer-wrap">
       <div>
-        <strong>National Corporate Registry</strong> · Operated by Apex Compliance &amp; Data Services LLC (Texas).<br />
-        <span>National Corporate Registry is a non-legal corporate filing and Registered Agent service provider and does not provide legal advice.</span>
+        <strong>National Corporate Registry</strong> · A service of Apex Compliance &amp; Data Services LLC.<br />
+        <span>We provide corporate filing and Registered Agent services and do not provide legal advice.</span>
       </div>
       <div>
         &copy; 2026 Apex Compliance &amp; Data Services LLC. All rights reserved.
@@ -440,22 +402,21 @@
     </div>
   </footer>
 
-  <!-- Floating Bottom-Right Ask AI Sidecar -->
   <button class="ask-ai-fab" id="askAiBtn" type="button" aria-label="Ask AI Assistant">✨ Ask AI</button>
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="drawer" id="askAiDrawer" aria-label="Ask AI Sidecar">
     <div class="drawer-head">
-      <strong>✨ Ask National Corporate Registry AI</strong>
+      <strong>✨ Ask National Corporate Registry</strong>
       <button type="button" id="closeDrawerBtn" style="background:none;border:none;font-size:18px;cursor:pointer;color:var(--muted);">✕</button>
     </div>
     <div class="drawer-body">
       <div class="ai-reply" id="aiReplyBox">
-        Hi! Ask me anything about 50-state Registered Agent coverage, LLC formation timelines, or wholesale API integrations.
+        Hi! Ask a quick question about Registered Agent coverage, LLC formation, or multi-state pricing.
       </div>
-      <button class="faq-chip" data-ans="We provide Registered Agent coverage across all 50 U.S. states plus Washington, D.C. Official state notices and Service of Process documents are scanned and uploaded to your encrypted portal the same day.">Which states do you cover?</button>
-      <button class="faq-chip" data-ans="National Corporate Registry is operated by Apex Compliance & Data Services LLC (Texas File #6000063828). We are a non-legal compliance and Registered Agent platform. If you ever need formal legal advice, we can connect you with an independent licensed law firm.">Are you a law firm?</button>
-      <button class="faq-chip" data-ans="Our standard Registered Agent plan is $99/year per state with zero hidden mail-scanning fees. LLC Formation + 1-Year RA is $149 + state filing fee. Email ops@nationalcorporateregistry.com for multi-entity or API pricing.">How does pricing work?</button>
-      <button class="faq-chip" data-ans="Yes! Reach out to ops@nationalcorporateregistry.com or call (945) 347-6943 for partner verification, API sandbox credentials, and bulk Statement of Change onboarding.">How do wholesale partners verify our company?</button>
+      <button class="faq-chip" data-ans="We offer Registered Agent coverage across all 50 U.S. states and Washington, D.C., with same-day digital delivery of official state notices.">Which states do you cover?</button>
+      <button class="faq-chip" data-ans="No—National Corporate Registry provides Registered Agent and business compliance services, not legal advice.">Are you a law firm?</button>
+      <button class="faq-chip" data-ans="Registered Agent service is $99/year per state. LLC Formation + 1 Year of Registered Agent service is $149 plus state fees.">How much does it cost?</button>
+      <button class="faq-chip" data-ans="Email ops@nationalcorporateregistry.com or call (945) 347-6943 and our team will help you get set up.">How do I reach your team?</button>
     </div>
   </aside>
 
