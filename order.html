@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Start Your Order — National Corporate Registry</title>
+  <meta name="description" content="Order 50-state Registered Agent coverage, LLC formation, or multi-entity compliance in three simple steps." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --rail: #f7f7f7;
+      --border: #e1e3e7;
+      --text: #1b1b1b;
+      --muted: #5a6169;
+      --emerald: #00644c;
+      --emerald-hover: #003226;
+      --mint-bg: #f5fffc;
+      --mint-border: #ccece3;
+      --mint-accent: #00c798;
+      --warn-bg: #fff9eb;
+      --warn-border: #f5d88e;
+      --warn-text: #855a00;
+      --err-bg: #fff5f5;
+      --err-border: #f5c2c7;
+      --err-text: #9b1c1c;
+      --shadow: 0 4px 20px 0 #f2f7f6;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    .status-bar {
+      background: var(--text);
+      color: #ffffff;
+      font-size: 13px;
+      text-align: center;
+      padding: 8px 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .status-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--mint-accent);
+      display: inline-block;
+    }
+
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1120px; margin: 0 auto;
+      padding: 14px 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 700; font-size: 16.5px; letter-spacing: -0.02em;
+    }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: var(--emerald); color: #fff;
+      display: grid; place-items: center; font-weight: 700; font-size: 14px;
+    }
+    .nav-right {
+      display: flex; align-items: center; gap: 14px; font-size: 13.5px; color: var(--muted);
+    }
+    .nav-right a:hover { color: var(--emerald); }
+    .save-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 500; color: var(--emerald);
+      background: var(--mint-bg); border: 1px solid var(--mint-border);
+      padding: 4px 10px; border-radius: 999px;
+      opacity: 0; transition: opacity 0.2s ease;
+    }
+    .save-pill.visible { opacity: 1; }
+
+    main { flex: 1; padding: 36px 24px 72px; }
+    .shell {
+      max-width: 1120px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 340px; gap: 28px; align-items: start;
+    }
+
+    /* Stepper */
+    .stepper {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+      margin-bottom: 24px;
+    }
+    .step-tab {
+      background: var(--rail);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex; align-items: center; gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.16s ease;
+      font-family: inherit;
+    }
+    .step-tab:hover { border-color: var(--emerald); }
+    .step-tab.active {
+      background: var(--mint-bg);
+      border-color: var(--emerald);
+    }
+    .step-tab.done .step-num {
+      background: var(--emerald); color: #fff; border-color: var(--emerald);
+    }
+    .step-num {
+      width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0;
+      display: grid; place-items: center;
+      font-size: 12.5px; font-weight: 700;
+      background: #fff; color: var(--muted); border: 1px solid var(--border);
+    }
+    .step-tab.active .step-num {
+      background: var(--emerald); color: #fff; border-color: var(--emerald);
+    }
+    .step-meta { display: flex; flex-direction: column; }
+    .step-label { font-size: 11.5px; color: var(--muted); font-weight: 500; }
+    .step-title { font-size: 13.5px; color: var(--text); font-weight: 600; }
+
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+    .card-header { margin-bottom: 22px; }
+    .card-header h1 {
+      font-size: 24px; letter-spacing: -0.02em; margin-bottom: 6px;
+    }
+    .card-header p { font-size: 14.5px; color: var(--muted); }
+
+    .step-panel { display: none; }
+    .step-panel.active { display: block; }
+
+    /* Plan Cards */
+    .plan-grid { display: grid; gap: 14px; }
+    .plan-option {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      background: var(--bg);
+      text-align: left;
+      width: 100%;
+      font-family: inherit;
+    }
+    .plan-option:hover { border-color: var(--emerald); background: #fcfffe; }
+    .plan-option.selected {
+      border-color: var(--emerald);
+      background: var(--mint-bg);
+      box-shadow: 0 0 0 1px var(--emerald);
+    }
+    .plan-left { display: flex; gap: 12px; align-items: flex-start; }
+    .plan-radio {
+      width: 20px; height: 20px; border-radius: 50%;
+      border: 2px solid var(--border); margin-top: 2px; flex-shrink: 0;
+      display: grid; place-items: center; background: #fff;
+    }
+    .plan-option.selected .plan-radio {
+      border-color: var(--emerald);
+    }
+    .plan-option.selected .plan-radio::after {
+      content: ''; width: 10px; height: 10px; border-radius: 50%;
+      background: var(--emerald);
+    }
+    .plan-badge {
+      display: inline-block; font-size: 11px; font-weight: 600;
+      color: var(--emerald); background: #e8fbf5; border: 1px solid var(--mint-border);
+      padding: 2px 8px; border-radius: 999px; margin-bottom: 6px;
+    }
+    .plan-name { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .plan-desc { font-size: 13.5px; color: var(--muted); }
+    .plan-price { text-align: right; flex-shrink: 0; }
+    .plan-price .amt { font-size: 20px; font-weight: 700; color: var(--text); }
+    .plan-price .sub { font-size: 12px; color: var(--muted); }
+
+    /* Form Controls */
+    .form-grid { display: grid; gap: 18px; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 13.5px; font-weight: 600; color: var(--text); }
+    .field .hint { font-size: 12.5px; color: var(--muted); }
+    input[type="text"], input[type="email"], input[type="tel"], select {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-family: inherit;
+      font-size: 14.5px;
+      color: var(--text);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(0, 100, 76, 0.1);
+    }
+
+    .validation-box {
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .validation-box.show { display: flex; }
+    .validation-box.checking { background: var(--rail); border: 1px solid var(--border); color: var(--muted); }
+    .validation-box.ok { background: var(--mint-bg); border: 1px solid var(--mint-border); color: var(--emerald); }
+    .validation-box.warn { background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn-text); }
+    .validation-box.err { background: var(--err-bg); border: 1px solid var(--err-border); color: var(--err-text); }
+
+    .micro-btn {
+      background: #fff;
+      border: 1px solid currentColor;
+      color: inherit;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .micro-btn:hover { opacity: 0.85; }
+
+    .state-fee-callout {
+      background: var(--rail);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .state-fee-callout strong { color: var(--emerald); }
+
+    /* Review Table */
+    .review-list {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .review-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .review-row:last-child { border-bottom: none; }
+    .review-row .k { color: var(--muted); }
+    .review-row .v { font-weight: 600; color: var(--text); text-align: right; }
+    .review-row.total {
+      background: var(--mint-bg);
+      font-size: 16px;
+    }
+    .review-row.total .k, .review-row.total .v { color: var(--emerald); font-weight: 700; }
+
+    .fallback-box {
+      display: none;
+      margin-top: 18px;
+      background: var(--mint-bg);
+      border: 1px solid var(--mint-border);
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 13.5px;
+    }
+    .fallback-box.show { display: block; }
+    .fallback-box h3 { font-size: 15px; color: var(--emerald); margin-bottom: 6px; }
+    .fallback-box pre {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      white-space: pre-wrap;
+      margin: 10px 0 12px;
+      color: var(--text);
+    }
+    .fallback-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    /* Buttons */
+    .actions {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border);
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 20px; border-radius: 10px;
+      font-size: 14.5px; font-weight: 600; cursor: pointer;
+      transition: all 0.16s ease; border: 1px solid transparent;
+      font-family: inherit;
+    }
+    .btn-primary { background: var(--emerald); color: #fff; }
+    .btn-primary:hover { background: var(--emerald-hover); }
+    .btn-secondary { background: var(--mint-bg); color: var(--emerald); border-color: var(--emerald); }
+    .btn-secondary:hover { background: #e8fbf5; }
+    .btn-ghost { background: transparent; color: var(--muted); border-color: var(--border); }
+    .btn-ghost:hover { color: var(--text); border-color: var(--text); }
+
+    /* Sidebar Rail */
+    .summary-rail {
+      background: var(--rail);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      position: sticky; top: 82px;
+    }
+    .summary-rail h2 { font-size: 16px; margin-bottom: 4px; }
+    .summary-rail .sub { font-size: 12.5px; color: var(--muted); margin-bottom: 16px; }
+    .rail-line {
+      display: flex; justify-content: space-between; gap: 10px;
+      font-size: 13.5px; padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .rail-line .k { color: var(--muted); }
+    .rail-line .v { font-weight: 600; text-align: right; }
+    .rail-total {
+      display: flex; justify-content: space-between; align-items: baseline;
+      padding-top: 14px; margin-top: 6px;
+      font-weight: 700; font-size: 17px; color: var(--emerald);
+    }
+    .rail-note {
+      margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border);
+      font-size: 12.5px; color: var(--muted); display: grid; gap: 6px;
+    }
+    .reset-link {
+      margin-top: 12px; background: none; border: none; color: var(--muted);
+      font-size: 12px; text-decoration: underline; cursor: pointer; font-family: inherit;
+      text-align: left; padding: 0;
+    }
+    .reset-link:hover { color: var(--text); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 24px;
+      font-size: 13px; color: var(--muted);
+    }
+    .footer-wrap {
+      max-width: 1120px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px;
+    }
+
+    /* Ask AI Sidecar */
+    .ask-ai-fab {
+      position: fixed; right: 24px; bottom: 24px; z-index: 60;
+      background: var(--emerald); color: #fff;
+      border: none; border-radius: 999px;
+      padding: 12px 20px; font-size: 14px; font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 100, 76, 0.28);
+      cursor: pointer; display: flex; align-items: center; gap: 8px;
+      font-family: inherit;
+    }
+    .ask-ai-fab:hover { background: var(--emerald-hover); }
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: rgba(27,27,27,0.28);
+      z-index: 70; display: none;
+    }
+    .drawer-backdrop.open { display: block; }
+    .drawer {
+      position: fixed; top: 0; right: -420px; width: 100%; max-width: 400px; height: 100%;
+      background: var(--bg); border-left: 1px solid var(--border);
+      z-index: 80; transition: right 0.22s ease;
+      display: flex; flex-direction: column;
+    }
+    .drawer.open { right: 0; }
+    .drawer-head {
+      padding: 18px 20px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .drawer-body { padding: 20px; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+    .faq-chip {
+      text-align: left; background: var(--mint-bg); color: var(--emerald);
+      border: 1px solid var(--mint-border); border-radius: 10px; padding: 10px 12px;
+      font-size: 13px; font-weight: 500; cursor: pointer; font-family: inherit;
+    }
+    .faq-chip:hover { background: #e6faf4; }
+    .ai-reply {
+      background: var(--rail); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px; font-size: 13.5px; color: var(--text);
+    }
+
+    @media (max-width: 900px) {
+      .shell { grid-template-columns: 1fr; }
+      .summary-rail { position: static; }
+      .form-row-2 { grid-template-columns: 1fr; }
+      .stepper { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="status-bar">
+    <span class="status-dot"></span>
+    <span><strong>50-State Registered Agent &amp; Business Compliance</strong> · Clear Flat Rates · Saved Automatically</span>
+  </div>
+
+  <header>
+    <div class="nav-wrap">
+      <a href="./index.html" class="brand">
+        <span class="brand-mark">NCR</span>
+        <span>National Corporate Registry</span>
+      </a>
+      <div class="nav-right">
+        <span class="save-pill" id="savePill">✓ Progress saved</span>
+        <a href="./index.html">← Back to Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="shell">
+      <div>
+        <div class="stepper" role="tablist" aria-label="Order steps">
+          <button type="button" class="step-tab active" data-step="1" id="tabStep1">
+            <span class="step-num">1</span>
+            <span class="step-meta">
+              <span class="step-label">Step 1</span>
+              <span class="step-title">Pick Plan</span>
+            </span>
+          </button>
+          <button type="button" class="step-tab" data-step="2" id="tabStep2">
+            <span class="step-num">2</span>
+            <span class="step-meta">
+              <span class="step-label">Step 2</span>
+              <span class="step-title">State &amp; Company</span>
+            </span>
+          </button>
+          <button type="button" class="step-tab" data-step="3" id="tabStep3">
+            <span class="step-num">3</span>
+            <span class="step-meta">
+              <span class="step-label">Step 3</span>
+              <span class="step-title">Review &amp; Checkout</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="card">
+          <!-- STEP 1 -->
+          <section class="step-panel active" id="panelStep1">
+            <div class="card-header">
+              <h1>Choose Your Service Plan</h1>
+              <p>Pick the coverage you need today. No hidden renewal hikes.</p>
+            </div>
+
+            <div class="plan-grid">
+              <button type="button" class="plan-option" data-plan="ra">
+                <div class="plan-left">
+                  <span class="plan-radio"></span>
+                  <div>
+                    <span class="plan-badge">Most Popular</span>
+                    <div class="plan-name">Registered Agent</div>
+                    <div class="plan-desc">Physical registered office in your state, same-day notice delivery, and annual deadline reminders.</div>
+                  </div>
+                </div>
+                <div class="plan-price">
+                  <div class="amt">$99</div>
+                  <div class="sub">/ year</div>
+                </div>
+              </button>
+
+              <button type="button" class="plan-option" data-plan="llc">
+                <div class="plan-left">
+                  <span class="plan-radio"></span>
+                  <div>
+                    <span class="plan-badge">New Business</span>
+                    <div class="plan-name">LLC Formation + 1-Yr RA</div>
+                    <div class="plan-desc">Complete LLC formation filing plus one full year of Registered Agent coverage included.</div>
+                  </div>
+                </div>
+                <div class="plan-price">
+                  <div class="amt">$149</div>
+                  <div class="sub">+ state fee</div>
+                </div>
+              </button>
+
+              <button type="button" class="plan-option" data-plan="enterprise">
+                <div class="plan-left">
+                  <span class="plan-radio"></span>
+                  <div>
+                    <span class="plan-badge">10+ Entities</span>
+                    <div class="plan-name">Multi-Entity Portfolio</div>
+                    <div class="plan-desc">Volume pricing and dedicated onboarding for businesses managing 10 or more entities across states.</div>
+                  </div>
+                </div>
+                <div class="plan-price">
+                  <div class="amt">Custom</div>
+                  <div class="sub">volume pricing</div>
+                </div>
+              </button>
+            </div>
+
+            <div class="actions">
+              <a href="./index.html" class="btn btn-ghost">Cancel</a>
+              <button type="button" class="btn btn-primary" id="nextToStep2">Continue to State &amp; Company →</button>
+            </div>
+          </section>
+
+          <!-- STEP 2 -->
+          <section class="step-panel" id="panelStep2">
+            <div class="card-header">
+              <h1>State &amp; Company Details</h1>
+              <p>Tell us where your business operates and how to send your confirmation.</p>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="stateSelect">State of Registration (All 50 States + D.C.)</label>
+                <select id="stateSelect"></select>
+                <div class="state-fee-callout" id="stateFeeCallout">
+                  <span id="stateFeeLabel">Statutory LLC state filing fee</span>
+                  <strong id="stateFeeAmt">$0</strong>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="businessName">Business Name</label>
+                <input type="text" id="businessName" placeholder="Example: Northstar Supply LLC" autocomplete="organization" />
+                <span class="hint">We check your business name formatting as you type.</span>
+                <div class="validation-box" id="nameCheckBox" role="status" aria-live="polite">
+                  <span id="nameCheckMsg"></span>
+                  <button type="button" class="micro-btn" id="fixNameBtn" style="display:none;">Add "LLC"</button>
+                </div>
+              </div>
+
+              <div class="field" id="entityCountField" style="display:none;">
+                <label for="entityCount">Estimated Number of Entities</label>
+                <select id="entityCount">
+                  <option value="10-25 entities">10 – 25 entities</option>
+                  <option value="26-50 entities">26 – 50 entities</option>
+                  <option value="51-100 entities">51 – 100 entities</option>
+                  <option value="100+ entities">100+ entities</option>
+                </select>
+              </div>
+
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="contactEmail">Contact Email</label>
+                  <input type="email" id="contactEmail" placeholder="you@company.com" autocomplete="email" />
+                </div>
+                <div class="field">
+                  <label for="contactPhone">Contact Phone</label>
+                  <input type="tel" id="contactPhone" placeholder="(555) 123-4567" autocomplete="tel" />
+                </div>
+              </div>
+
+              <div class="validation-box err" id="step2Error" role="alert">
+                <span id="step2ErrorMsg"></span>
+              </div>
+            </div>
+
+            <div class="actions">
+              <button type="button" class="btn btn-ghost" id="backToStep1">← Back</button>
+              <button type="button" class="btn btn-primary" id="nextToStep3">Review Order Summary →</button>
+            </div>
+          </section>
+
+          <!-- STEP 3 -->
+          <section class="step-panel" id="panelStep3">
+            <div class="card-header">
+              <h1>Review Your Order</h1>
+              <p>Everything is clear and upfront before you check out.</p>
+            </div>
+
+            <div class="review-list" id="reviewList"></div>
+
+            <div class="actions">
+              <button type="button" class="btn btn-ghost" id="backToStep2">← Edit Details</button>
+              <button type="button" class="btn btn-primary" id="checkoutBtn">Continue to Secure Checkout</button>
+            </div>
+
+            <div class="fallback-box" id="fallbackBox">
+              <h3>Order Confirmation Ready</h3>
+              <p>We opened a pre-filled email to <strong>ops@nationalcorporateregistry.com</strong>. If your email app did not open, copy your order summary below and email it to us or call <strong>(945) 347-6943</strong>.</p>
+              <pre id="orderSummaryText"></pre>
+              <div class="fallback-actions">
+                <button type="button" class="btn btn-primary" id="copySummaryBtn">Copy Order Summary</button>
+                <a href="#" class="btn btn-secondary" id="openMailtoAgain">Open Email Draft</a>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Live Order Summary Rail -->
+      <aside class="summary-rail" aria-label="Order Summary">
+        <h2>Order Summary</h2>
+        <div class="sub">Updates live as you make selections.</div>
+        <div class="rail-line">
+          <span class="k">Plan</span>
+          <span class="v" id="railPlan">Registered Agent</span>
+        </div>
+        <div class="rail-line">
+          <span class="k">State</span>
+          <span class="v" id="railState">Texas (TX)</span>
+        </div>
+        <div class="rail-line">
+          <span class="k">Business</span>
+          <span class="v" id="railBiz">Not entered yet</span>
+        </div>
+        <div class="rail-line">
+          <span class="k">Service Fee</span>
+          <span class="v" id="railServiceFee">$99/yr</span>
+        </div>
+        <div class="rail-line" id="railStateFeeRow" style="display:none;">
+          <span class="k">State Filing Fee</span>
+          <span class="v" id="railStateFee">$300</span>
+        </div>
+        <div class="rail-total">
+          <span>Total Due</span>
+          <span id="railTotal">$99/yr</span>
+        </div>
+        <div class="rail-note">
+          <span>✓ All 50 States + Washington, D.C.</span>
+          <span>✓ Same-day digital notice delivery</span>
+          <span>✓ Questions? Call (945) 347-6943</span>
+        </div>
+        <button type="button" class="reset-link" id="resetOrderBtn">Start over with a blank form</button>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-wrap">
+      <div>
+        <strong>National Corporate Registry</strong> · A service of Apex Compliance &amp; Data Services LLC.<br />
+        <span>We provide corporate filing and Registered Agent services and do not provide legal advice.</span>
+      </div>
+      <div>
+        &copy; 2026 Apex Compliance &amp; Data Services LLC. · ops@nationalcorporateregistry.com · (945) 347-6943
+      </div>
+    </div>
+  </footer>
+
+  <button class="ask-ai-fab" id="askAiBtn" type="button" aria-label="Ask AI Assistant">✨ Ask AI</button>
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="askAiDrawer" aria-label="Ask AI Sidecar">
+    <div class="drawer-head">
+      <strong>✨ Ask Order Assistant</strong>
+      <button type="button" id="closeDrawerBtn" style="background:none;border:none;font-size:18px;cursor:pointer;color:var(--muted);">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div class="ai-reply" id="aiReplyBox">
+        Hi! I can help you pick a plan, check your state's LLC fee, or format your business name. Tap a quick question below.
+      </div>
+      <button type="button" class="faq-chip" data-ans="Registered Agent coverage is $99/year per state. You get a physical registered office, same-day digital delivery of state notices, and annual report reminders.">What is included in Registered Agent service?</button>
+      <button type="button" class="faq-chip" data-ans="When forming a new LLC, our service fee is $149 (which includes your first year of Registered Agent coverage) plus your state's official filing fee. Every state sets its own filing fee, shown clearly in Step 2.">How do state LLC filing fees work?</button>
+      <button type="button" class="faq-chip" data-ans="Most states require an LLC name to include 'LLC', 'L.L.C.', or 'Limited Liability Company' and avoid restricted words like 'Bank' or 'Insurance' without special approval.">What makes a valid LLC name?</button>
+      <button type="button" class="faq-chip" data-ans="Yes! Your progress is saved automatically in your browser. If you close this page and come back later, your selections will still be here.">Can I save my progress and come back later?</button>
+      <button type="button" class="faq-chip" data-ans="For 10 or more entities across one or multiple states, choose Multi-Entity Portfolio. Our team will send custom volume pricing and handle bulk onboarding for you.">How does Multi-Entity Portfolio pricing work?</button>
+      <button type="button" class="faq-chip" data-ans="Email ops@nationalcorporateregistry.com or call (945) 347-6943 and our team will walk you through your order.">How do I reach a real person?</button>
+    </div>
+  </aside>
+
+  <script>
+    // Configure live payment links here to activate instant card checkout per plan.
+    const STRIPE_PAYMENT_LINKS = {
+      ra: '',
+      llc: '',
+      enterprise: ''
+    };
+
+    const PLANS = {
+      ra: {
+        id: 'ra',
+        name: 'Registered Agent',
+        serviceFee: 99,
+        priceLabel: '$99/yr',
+        includesStateFee: false
+      },
+      llc: {
+        id: 'llc',
+        name: 'LLC Formation + 1-Yr RA',
+        serviceFee: 149,
+        priceLabel: '$149',
+        includesStateFee: true
+      },
+      enterprise: {
+        id: 'enterprise',
+        name: 'Multi-Entity Portfolio',
+        serviceFee: null,
+        priceLabel: 'Custom Quote',
+        includesStateFee: false
+      }
+    };
+
+    const STATE_LLC_FEES = [
+      { code: 'AL', name: 'Alabama', fee: 200 },
+      { code: 'AK', name: 'Alaska', fee: 250 },
+      { code: 'AZ', name: 'Arizona', fee: 50 },
+      { code: 'AR', name: 'Arkansas', fee: 45 },
+      { code: 'CA', name: 'California', fee: 70 },
+      { code: 'CO', name: 'Colorado', fee: 50 },
+      { code: 'CT', name: 'Connecticut', fee: 120 },
+      { code: 'DE', name: 'Delaware', fee: 110 },
+      { code: 'DC', name: 'District of Columbia', fee: 99 },
+      { code: 'FL', name: 'Florida', fee: 125 },
+      { code: 'GA', name: 'Georgia', fee: 100 },
+      { code: 'HI', name: 'Hawaii', fee: 50 },
+      { code: 'ID', name: 'Idaho', fee: 100 },
+      { code: 'IL', name: 'Illinois', fee: 150 },
+      { code: 'IN', name: 'Indiana', fee: 100 },
+      { code: 'IA', name: 'Iowa', fee: 50 },
+      { code: 'KS', name: 'Kansas', fee: 160 },
+      { code: 'KY', name: 'Kentucky', fee: 40 },
+      { code: 'LA', name: 'Louisiana', fee: 100 },
+      { code: 'ME', name: 'Maine', fee: 175 },
+      { code: 'MD', name: 'Maryland', fee: 100 },
+      { code: 'MA', name: 'Massachusetts', fee: 500 },
+      { code: 'MI', name: 'Michigan', fee: 50 },
+      { code: 'MN', name: 'Minnesota', fee: 155 },
+      { code: 'MS', name: 'Mississippi', fee: 50 },
+      { code: 'MO', name: 'Missouri', fee: 50 },
+      { code: 'MT', name: 'Montana', fee: 35 },
+      { code: 'NE', name: 'Nebraska', fee: 105 },
+      { code: 'NV', name: 'Nevada', fee: 425 },
+      { code: 'NH', name: 'New Hampshire', fee: 100 },
+      { code: 'NJ', name: 'New Jersey', fee: 125 },
+      { code: 'NM', name: 'New Mexico', fee: 50 },
+      { code: 'NY', name: 'New York', fee: 200 },
+      { code: 'NC', name: 'North Carolina', fee: 125 },
+      { code: 'ND', name: 'North Dakota', fee: 135 },
+      { code: 'OH', name: 'Ohio', fee: 99 },
+      { code: 'OK', name: 'Oklahoma', fee: 100 },
+      { code: 'OR', name: 'Oregon', fee: 100 },
+      { code: 'PA', name: 'Pennsylvania', fee: 125 },
+      { code: 'RI', name: 'Rhode Island', fee: 150 },
+      { code: 'SC', name: 'South Carolina', fee: 110 },
+      { code: 'SD', name: 'South Dakota', fee: 150 },
+      { code: 'TN', name: 'Tennessee', fee: 300 },
+      { code: 'TX', name: 'Texas', fee: 300 },
+      { code: 'UT', name: 'Utah', fee: 59 },
+      { code: 'VT', name: 'Vermont', fee: 125 },
+      { code: 'VA', name: 'Virginia', fee: 100 },
+      { code: 'WA', name: 'Washington', fee: 200 },
+      { code: 'WV', name: 'West Virginia', fee: 100 },
+      { code: 'WI', name: 'Wisconsin', fee: 130 },
+      { code: 'WY', name: 'Wyoming', fee: 100 }
+    ];
+
+    const STORAGE_KEY = 'ncr_order_draft_v1';
+    const DEFAULT_STATE = {
+      step: 1,
+      plan: 'ra',
+      stateCode: 'TX',
+      businessName: '',
+      entityCount: '10-25 entities',
+      email: '',
+      phone: ''
+    };
+
+    let orderState = { ...DEFAULT_STATE };
+    let nameCheckTimer = null;
+    let saveToastTimer = null;
+
+    // Elements
+    const stateSelect = document.getElementById('stateSelect');
+    const businessNameInput = document.getElementById('businessName');
+    const entityCountField = document.getElementById('entityCountField');
+    const entityCountSelect = document.getElementById('entityCount');
+    const contactEmailInput = document.getElementById('contactEmail');
+    const contactPhoneInput = document.getElementById('contactPhone');
+    const stateFeeCallout = document.getElementById('stateFeeCallout');
+    const stateFeeLabel = document.getElementById('stateFeeLabel');
+    const stateFeeAmt = document.getElementById('stateFeeAmt');
+    const nameCheckBox = document.getElementById('nameCheckBox');
+    const nameCheckMsg = document.getElementById('nameCheckMsg');
+    const fixNameBtn = document.getElementById('fixNameBtn');
+    const step2Error = document.getElementById('step2Error');
+    const step2ErrorMsg = document.getElementById('step2ErrorMsg');
+    const savePill = document.getElementById('savePill');
+    const reviewList = document.getElementById('reviewList');
+    const fallbackBox = document.getElementById('fallbackBox');
+    const orderSummaryText = document.getElementById('orderSummaryText');
+    const openMailtoAgain = document.getElementById('openMailtoAgain');
+    const copySummaryBtn = document.getElementById('copySummaryBtn');
+
+    function getStateInfo(code) {
+      return STATE_LLC_FEES.find(s => s.code === code) || STATE_LLC_FEES.find(s => s.code === 'TX');
+    }
+
+    function populateStates() {
+      stateSelect.innerHTML = '';
+      STATE_LLC_FEES.forEach(s => {
+        const opt = document.createElement('option');
+        opt.value = s.code;
+        opt.textContent = `${s.name} (${s.code}) — LLC State Fee: $${s.fee}`;
+        stateSelect.appendChild(opt);
+      });
+    }
+
+    function loadDraft() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          orderState = { ...DEFAULT_STATE, ...parsed };
+        }
+      } catch (e) {}
+
+      // URL query param ?plan=ra|llc|enterprise takes priority
+      const params = new URLSearchParams(window.location.search);
+      const urlPlan = (params.get('plan') || '').toLowerCase();
+      if (PLANS[urlPlan]) {
+        orderState.plan = urlPlan;
+      }
+      if (!PLANS[orderState.plan]) {
+        orderState.plan = 'ra';
+      }
+    }
+
+    function saveDraft(showIndicator = true) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(orderState));
+      } catch (e) {}
+      if (showIndicator) {
+        savePill.classList.add('visible');
+        clearTimeout(saveToastTimer);
+        saveToastTimer = setTimeout(() => savePill.classList.remove('visible'), 1800);
+      }
+    }
+
+    function updateSummaryRail() {
+      const plan = PLANS[orderState.plan];
+      const st = getStateInfo(orderState.stateCode);
+
+      document.getElementById('railPlan').textContent = plan.name;
+      document.getElementById('railState').textContent = `${st.name} (${st.code})`;
+      document.getElementById('railBiz').textContent = orderState.businessName.trim() || 'Not entered yet';
+      document.getElementById('railServiceFee').textContent = plan.priceLabel;
+
+      const stateFeeRow = document.getElementById('railStateFeeRow');
+      const railStateFee = document.getElementById('railStateFee');
+      const railTotal = document.getElementById('railTotal');
+
+      if (plan.includesStateFee) {
+        stateFeeRow.style.display = 'flex';
+        railStateFee.textContent = `$${st.fee}`;
+        railTotal.textContent = `$${plan.serviceFee + st.fee}`;
+        stateFeeCallout.style.display = 'flex';
+        stateFeeLabel.textContent = `${st.name} official LLC state filing fee`;
+        stateFeeAmt.textContent = `$${st.fee}`;
+      } else {
+        stateFeeRow.style.display = 'none';
+        railTotal.textContent = plan.priceLabel;
+        if (plan.id === 'ra') {
+          stateFeeCallout.style.display = 'flex';
+          stateFeeLabel.textContent = `Registered Agent coverage in ${st.name}`;
+          stateFeeAmt.textContent = '$99/yr flat';
+        } else {
+          stateFeeCallout.style.display = 'none';
+        }
+      }
+
+      entityCountField.style.display = plan.id === 'enterprise' ? 'flex' : 'none';
+    }
+
+    function renderPlanSelection() {
+      document.querySelectorAll('.plan-option').forEach(btn => {
+        btn.classList.toggle('selected', btn.getAttribute('data-plan') === orderState.plan);
+      });
+    }
+
+    function renderReview() {
+      const plan = PLANS[orderState.plan];
+      const st = getStateInfo(orderState.stateCode);
+      const rows = [
+        { k: 'Selected Plan', v: plan.name },
+        { k: 'State', v: `${st.name} (${st.code})` },
+        { k: 'Business Name', v: orderState.businessName.trim() || '—' }
+      ];
+      if (plan.id === 'enterprise') {
+        rows.push({ k: 'Portfolio Size', v: orderState.entityCount });
+      }
+      rows.push({ k: 'Contact Email', v: orderState.email.trim() || '—' });
+      rows.push({ k: 'Contact Phone', v: orderState.phone.trim() || '—' });
+      rows.push({ k: 'Service Fee', v: plan.priceLabel });
+      if (plan.includesStateFee) {
+        rows.push({ k: `${st.name} State Filing Fee`, v: `$${st.fee}` });
+      }
+
+      const totalLabel = plan.includesStateFee
+        ? `$${plan.serviceFee + st.fee} total`
+        : plan.priceLabel;
+
+      reviewList.innerHTML = rows.map(r => `
+        <div class="review-row">
+          <span class="k">${escapeHtml(r.k)}</span>
+          <span class="v">${escapeHtml(r.v)}</span>
+        </div>
+      `).join('') + `
+        <div class="review-row total">
+          <span class="k">Total Due</span>
+          <span class="v">${escapeHtml(totalLabel)}</span>
+        </div>
+      `;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function setStep(stepNum) {
+      orderState.step = stepNum;
+      fallbackBox.classList.remove('show');
+
+      [1, 2, 3].forEach(n => {
+        const panel = document.getElementById(`panelStep${n}`);
+        const tab = document.getElementById(`tabStep${n}`);
+        panel.classList.toggle('active', n === stepNum);
+        tab.classList.toggle('active', n === stepNum);
+        tab.classList.toggle('done', n < stepNum);
+      });
+
+      if (stepNum === 3) {
+        renderReview();
+      }
+      updateSummaryRail();
+      saveDraft(false);
+    }
+
+    function runBusinessNameCheck(immediate = false) {
+      const raw = businessNameInput.value;
+      const val = raw.trim();
+      fixNameBtn.style.display = 'none';
+
+      if (!val) {
+        nameCheckBox.className = 'validation-box';
+        return;
+      }
+
+      const execute = () => {
+        const hasBadChars = /[@#$%^*={}|<>\\~`]/.test(val);
+        const hasDoubleSpace = /\s{2,}/.test(val);
+        const isTooShort = val.length < 3;
+        const llcRegex = /(\bllc\b|\bl\.l\.c\.?\b|\blimited liability company\b)/i;
+        const entityRegex = /(\bllc\b|\bl\.l\.c\.?\b|\blimited liability company\b|\binc\.?\b|\bcorp\.?\b|\bcorporation\b|\bltd\.?\b|\blp\b|\bllp\b)/i;
+        const restrictedRegex = /\b(bank|trust|insurance|university|federal|treasury)\b/i;
+
+        if (isTooShort) {
+          nameCheckBox.className = 'validation-box show err';
+          nameCheckMsg.textContent = 'Please enter at least 3 characters for your business name.';
+          return;
+        }
+        if (hasBadChars) {
+          nameCheckBox.className = 'validation-box show err';
+          nameCheckMsg.textContent = 'Remove special symbols like @, #, $, or * — state registries only accept standard letters, numbers, and basic punctuation.';
+          return;
+        }
+        if (hasDoubleSpace) {
+          nameCheckBox.className = 'validation-box show warn';
+          nameCheckMsg.textContent = 'Tip: Remove extra spaces between words for clean state filing formatting.';
+          return;
+        }
+
+        if (orderState.plan === 'llc' && !llcRegex.test(val)) {
+          nameCheckBox.className = 'validation-box show warn';
+          nameCheckMsg.textContent = 'State LLC rules require an ending like "LLC" or "Limited Liability Company".';
+          fixNameBtn.style.display = 'inline-block';
+          return;
+        }
+        if (orderState.plan !== 'llc' && !entityRegex.test(val)) {
+          nameCheckBox.className = 'validation-box show warn';
+          nameCheckMsg.textContent = 'Add your business ending (like LLC, Inc., or Corp.) so it matches your state record.';
+          fixNameBtn.style.display = 'inline-block';
+          return;
+        }
+        if (restrictedRegex.test(val)) {
+          nameCheckBox.className = 'validation-box show warn';
+          nameCheckMsg.textContent = 'Heads up: Words like "Bank", "Trust", or "Insurance" often need extra state approval. Our team will double-check this for you.';
+          return;
+        }
+
+        nameCheckBox.className = 'validation-box show ok';
+        nameCheckMsg.textContent = `✓ "${val}" meets standard state naming format.`;
+      };
+
+      clearTimeout(nameCheckTimer);
+      if (immediate) {
+        execute();
+      } else {
+        nameCheckBox.className = 'validation-box show checking';
+        nameCheckMsg.textContent = 'Checking business name format...';
+        nameCheckTimer = setTimeout(execute, 500);
+      }
+    }
+
+    function validateStep2() {
+      const biz = orderState.businessName.trim();
+      const email = orderState.email.trim();
+      const phone = orderState.phone.trim();
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      const phoneDigits = phone.replace(/\D/g, '');
+
+      if (biz.length < 3) {
+        showStep2Error('Please enter your business name to continue.');
+        businessNameInput.focus();
+        return false;
+      }
+      if (!emailOk) {
+        showStep2Error('Please enter a valid contact email address.');
+        contactEmailInput.focus();
+        return false;
+      }
+      if (phoneDigits.length < 10) {
+        showStep2Error('Please enter a 10-digit contact phone number.');
+        contactPhoneInput.focus();
+        return false;
+      }
+
+      step2Error.classList.remove('show');
+      return true;
+    }
+
+    function showStep2Error(msg) {
+      step2ErrorMsg.textContent = msg;
+      step2Error.classList.add('show');
+    }
+
+    function buildSummaryPlainText() {
+      const plan = PLANS[orderState.plan];
+      const st = getStateInfo(orderState.stateCode);
+      const lines = [
+        'National Corporate Registry — Order Request',
+        '-------------------------------------------',
+        `Plan: ${plan.name}`,
+        `State: ${st.name} (${st.code})`,
+        `Business Name: ${orderState.businessName.trim()}`,
+      ];
+      if (plan.id === 'enterprise') {
+        lines.push(`Estimated Portfolio Size: ${orderState.entityCount}`);
+      }
+      lines.push(`Contact Email: ${orderState.email.trim()}`);
+      lines.push(`Contact Phone: ${orderState.phone.trim()}`);
+      lines.push(`Service Fee: ${plan.priceLabel}`);
+      if (plan.includesStateFee) {
+        lines.push(`${st.name} State Filing Fee: $${st.fee}`);
+        lines.push(`Total Due: $${plan.serviceFee + st.fee}`);
+      } else {
+        lines.push(`Total Due: ${plan.priceLabel}`);
+      }
+      return lines.join('\n');
+    }
+
+    function handleCheckout() {
+      const planKey = orderState.plan;
+      const liveLink = (STRIPE_PAYMENT_LINKS[planKey] || '').trim();
+
+      if (liveLink && /^https:\/\//i.test(liveLink)) {
+        const sep = liveLink.includes('?') ? '&' : '?';
+        const target = orderState.email.trim()
+          ? `${liveLink}${sep}prefilled_email=${encodeURIComponent(orderState.email.trim())}`
+          : liveLink;
+        window.location.href = target;
+        return;
+      }
+
+      const plan = PLANS[planKey];
+      const st = getStateInfo(orderState.stateCode);
+      const summary = buildSummaryPlainText();
+      const subject = `Order Request: ${plan.name} — ${st.code} (${orderState.businessName.trim()})`;
+      const mailtoUrl = `mailto:ops@nationalcorporateregistry.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(summary)}`;
+
+      orderSummaryText.textContent = summary;
+      openMailtoAgain.href = mailtoUrl;
+      fallbackBox.classList.add('show');
+      window.location.href = mailtoUrl;
+    }
+
+    // Event bindings
+    document.querySelectorAll('.plan-option').forEach(btn => {
+      btn.addEventListener('click', () => {
+        orderState.plan = btn.getAttribute('data-plan');
+        renderPlanSelection();
+        updateSummaryRail();
+        runBusinessNameCheck(true);
+        saveDraft(true);
+      });
+    });
+
+    document.getElementById('tabStep1').addEventListener('click', () => setStep(1));
+    document.getElementById('tabStep2').addEventListener('click', () => setStep(2));
+    document.getElementById('tabStep3').addEventListener('click', () => {
+      if (validateStep2()) setStep(3);
+      else setStep(2);
+    });
+
+    document.getElementById('nextToStep2').addEventListener('click', () => setStep(2));
+    document.getElementById('backToStep1').addEventListener('click', () => setStep(1));
+    document.getElementById('nextToStep3').addEventListener('click', () => {
+      if (validateStep2()) setStep(3);
+    });
+    document.getElementById('backToStep2').addEventListener('click', () => setStep(2));
+    document.getElementById('checkoutBtn').addEventListener('click', handleCheckout);
+
+    stateSelect.addEventListener('change', () => {
+      orderState.stateCode = stateSelect.value;
+      updateSummaryRail();
+      saveDraft(true);
+    });
+
+    businessNameInput.addEventListener('input', () => {
+      orderState.businessName = businessNameInput.value;
+      step2Error.classList.remove('show');
+      updateSummaryRail();
+      runBusinessNameCheck(false);
+      saveDraft(true);
+    });
+
+    fixNameBtn.addEventListener('click', () => {
+      const clean = businessNameInput.value.trim().replace(/[,.]+$/, '');
+      if (clean) {
+        businessNameInput.value = `${clean} LLC`;
+        orderState.businessName = businessNameInput.value;
+        updateSummaryRail();
+        runBusinessNameCheck(true);
+        saveDraft(true);
+      }
+    });
+
+    entityCountSelect.addEventListener('change', () => {
+      orderState.entityCount = entityCountSelect.value;
+      saveDraft(true);
+    });
+
+    contactEmailInput.addEventListener('input', () => {
+      orderState.email = contactEmailInput.value;
+      step2Error.classList.remove('show');
+      saveDraft(true);
+    });
+
+    contactPhoneInput.addEventListener('input', () => {
+      orderState.phone = contactPhoneInput.value;
+      step2Error.classList.remove('show');
+      saveDraft(true);
+    });
+
+    copySummaryBtn.addEventListener('click', async () => {
+      const text = orderSummaryText.textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        copySummaryBtn.textContent = '✓ Copied to Clipboard';
+        setTimeout(() => { copySummaryBtn.textContent = 'Copy Order Summary'; }, 2200);
+      } catch (e) {
+        copySummaryBtn.textContent = 'Select & Copy Above';
+      }
+    });
+
+    document.getElementById('resetOrderBtn').addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEY);
+      orderState = { ...DEFAULT_STATE };
+      syncInputsFromState();
+      setStep(1);
+    });
+
+    // Ask AI Sidecar
+    const fab = document.getElementById('askAiBtn');
+    const drawer = document.getElementById('askAiDrawer');
+    const backdrop = document.getElementById('drawerBackdrop');
+    const closeBtn = document.getElementById('closeDrawerBtn');
+    const replyBox = document.getElementById('aiReplyBox');
+
+    function toggleDrawer(open) {
+      drawer.classList.toggle('open', open);
+      backdrop.classList.toggle('open', open);
+    }
+    fab.addEventListener('click', () => toggleDrawer(true));
+    closeBtn.addEventListener('click', () => toggleDrawer(false));
+    backdrop.addEventListener('click', () => toggleDrawer(false));
+    document.querySelectorAll('.faq-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        replyBox.textContent = btn.getAttribute('data-ans');
+      });
+    });
+
+    function syncInputsFromState() {
+      stateSelect.value = orderState.stateCode;
+      businessNameInput.value = orderState.businessName;
+      entityCountSelect.value = orderState.entityCount;
+      contactEmailInput.value = orderState.email;
+      contactPhoneInput.value = orderState.phone;
+      renderPlanSelection();
+      updateSummaryRail();
+      if (orderState.businessName.trim()) {
+        runBusinessNameCheck(true);
+      } else {
+        nameCheckBox.className = 'validation-box';
+      }
+    }
+
+    // Boot
+    populateStates();
+    loadDraft();
+    syncInputsFromState();
+    setStep(orderState.step === 3 && !validateStep2() ? 2 : orderState.step);
+  </script>
+</body>
+</html>
