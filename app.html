@@ -307,8 +307,12 @@
       font-size: 12.5px;
       border-radius: 8px;
     }
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
 
-    /* Demo Preview Banner */
+    /* Demo Preview / Live Account Banner */
     .preview-banner {
       background: var(--mint-bg);
       border: 1px solid var(--mint-border);
@@ -321,23 +325,48 @@
       gap: 16px;
       flex-wrap: wrap;
     }
+    .preview-banner.sample-mode {
+      background: var(--rail);
+      border-color: var(--border);
+    }
     .preview-banner-text {
       display: flex;
       align-items: center;
       gap: 10px;
       font-size: 13.5px;
       color: var(--text);
+      flex-wrap: wrap;
     }
     .preview-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       background: var(--emerald);
       color: #ffffff;
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      padding: 3px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
       flex-shrink: 0;
+    }
+    .preview-pill.live {
+      background: var(--mint-bg);
+      color: var(--emerald);
+      border: 1px solid var(--mint-border);
+    }
+    .preview-pill.sample {
+      background: #ffffff;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .preview-pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      display: inline-block;
     }
 
     /* View Header */
@@ -533,6 +562,26 @@
       background: var(--warn-bg);
       color: var(--warn-text);
       border: 1px solid var(--warn-border);
+    }
+    .badge-sop {
+      background: #fff5f5;
+      color: #a61b1b;
+      border: 1px solid #f5c2c2;
+    }
+    tbody tr.sop-row {
+      background: #fffafa;
+    }
+    tbody tr.sop-row:hover {
+      background: #fff3f3;
+    }
+    .sop-inline-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 4px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #a61b1b;
     }
     .badge-neutral {
       background: var(--rail);
@@ -955,7 +1004,7 @@
       <div class="sidebar-footer">
         <div class="account-card">
           <div class="acct-label" id="sidebarAcctLabel">Portal Access</div>
-          <div class="acct-email" id="sidebarAcctEmail">Demo Preview Mode</div>
+          <div class="acct-email" id="sidebarAcctEmail">Sample Preview Mode</div>
           <button type="button" class="btn btn-secondary btn-sm" id="sidebarSignInBtn" style="width:100%;">Sign In with Email</button>
         </div>
         <div class="sidebar-links">
@@ -969,14 +1018,15 @@
     <!-- Main Workspace -->
     <div class="main-area">
       <main class="content-wrap">
-        <!-- Demo Preview / Sign-In Banner -->
-        <div class="preview-banner" id="previewBanner">
+        <!-- Sample Preview / Live Account Banner -->
+        <div class="preview-banner sample-mode" id="previewBanner">
           <div class="preview-banner-text">
-            <span class="preview-pill" id="previewPill">Demo Preview</span>
-            <span id="previewBannerMsg">Demo Preview — Sign in with your portal email to load your live entities.</span>
+            <span class="preview-pill sample" id="previewPill"><span class="preview-pill-dot" aria-hidden="true"></span>Sample Preview</span>
+            <span id="previewBannerMsg">Sign in with your portal email to load your live companies, notices, and deadlines.</span>
           </div>
           <div class="header-actions">
-            <button type="button" class="btn btn-primary btn-sm" id="bannerSignInBtn">Sign In with Magic Link</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="bannerRefreshBtn" style="display:none;">Refresh</button>
+            <button type="button" class="btn btn-primary btn-sm" id="bannerSignInBtn">Sign In with Email</button>
             <button type="button" class="btn btn-ghost btn-sm" id="bannerSignOutBtn" style="display:none;">Sign Out</button>
           </div>
         </div>
@@ -997,18 +1047,18 @@
           <div class="kpi-grid">
             <div class="card kpi-card">
               <div class="kpi-label">Active Companies</div>
-              <div class="kpi-value">4</div>
-              <div class="kpi-sub">All covered with Registered Agent service</div>
+              <div class="kpi-value" id="kpiActiveCount">4</div>
+              <div class="kpi-sub" id="kpiActiveSub">All covered with Registered Agent service</div>
             </div>
             <div class="card kpi-card">
               <div class="kpi-label">States Covered</div>
-              <div class="kpi-value">4</div>
-              <div class="kpi-sub">Delaware, Texas, Wyoming, Florida</div>
+              <div class="kpi-value" id="kpiStatesCount">4</div>
+              <div class="kpi-sub" id="kpiStatesList">Delaware, Texas, Wyoming, Florida</div>
             </div>
             <div class="card kpi-card">
               <div class="kpi-label">Upcoming Deadlines</div>
-              <div class="kpi-value">2 Due Soon</div>
-              <div class="kpi-sub">Next filing due within 30 days</div>
+              <div class="kpi-value" id="kpiDueCount">2 Due Soon</div>
+              <div class="kpi-sub" id="kpiDueSub">Next filing due within 45 days</div>
             </div>
           </div>
 
@@ -1059,6 +1109,7 @@
           <div class="toolbar">
             <div class="chip-row" id="docCategoryChips" role="group" aria-label="Document category filter">
               <button type="button" class="chip active" data-cat="All">All</button>
+              <button type="button" class="chip" data-cat="Service of Process">Service of Process</button>
               <button type="button" class="chip" data-cat="State Notices">State Notices</button>
               <button type="button" class="chip" data-cat="Formation Docs">Formation Docs</button>
               <button type="button" class="chip" data-cat="Annual Reports">Annual Reports</button>
@@ -1149,7 +1200,7 @@
               <div class="plan-meta">
                 <div class="plan-meta-item">
                   <div class="lbl">Active States</div>
-                  <div class="val">4 States (DE, TX, WY, FL)</div>
+                  <div class="val" id="billingStatesVal">4 States (DE, TX, WY, FL)</div>
                 </div>
                 <div class="plan-meta-item">
                   <div class="lbl">Renewal Schedule</div>
@@ -1231,7 +1282,7 @@
     </div>
   </div>
 
-  <!-- Magic-Link Sign-In Modal -->
+  <!-- Email Sign-In Modal -->
   <div class="modal-backdrop" id="signInModal" role="dialog" aria-modal="true" aria-labelledby="signInTitle">
     <div class="modal-card">
       <div class="modal-head">
@@ -1240,7 +1291,7 @@
       </div>
       <form id="signInForm">
         <div class="modal-body">
-          <p>Enter the email address you used for your National Corporate Registry order. We will send a one-click sign-in link to your inbox—no password needed.</p>
+          <p>Enter the email address you used for your National Corporate Registry order to load your active companies, official notices, and upcoming deadlines.</p>
           <div class="form-field">
             <label for="portalEmailInput">Portal Email Address</label>
             <input type="email" id="portalEmailInput" class="input" placeholder="you@company.com" required />
@@ -1249,7 +1300,7 @@
         </div>
         <div class="modal-foot">
           <button type="button" class="btn btn-ghost" id="cancelSignInBtn">Close</button>
-          <button type="submit" class="btn btn-primary" id="submitSignInBtn">Send Magic Link</button>
+          <button type="submit" class="btn btn-primary" id="submitSignInBtn">Load My Account</button>
         </div>
       </form>
     </div>
@@ -1274,13 +1325,14 @@
             <strong style="display:block; margin-bottom:6px; font-size:14px;" id="docPreviewHeading">—</strong>
             <p id="docPreviewSummary" style="color:var(--text); font-size:13.5px; line-height:1.6;">—</p>
           </div>
-          <div style="font-size:12.5px; color:var(--muted); padding-top:8px; border-top:1px solid var(--border);">
-            Delivered same-day to your secure online vault. Sign in with your portal email to download full PDF scans for your live entities.
+          <div id="docPreviewNote" style="font-size:12.5px; color:var(--muted); padding-top:8px; border-top:1px solid var(--border);">
+            Delivered same-day to your secure online vault. Sign in with your portal email to view full scans for your live companies.
           </div>
         </div>
       </div>
       <div class="modal-foot">
         <button type="button" class="btn btn-ghost" id="closeDocModalFootBtn">Close</button>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="docModalDownloadLink" style="display:none;">Open Document</a>
         <button type="button" class="btn btn-primary" id="docModalSignInBtn">Sign In for Live PDF</button>
       </div>
     </div>
@@ -1299,7 +1351,7 @@
         Hi! I can help you navigate your Client Portal, check how document delivery works, or help you add a state or request a filing. Pick a quick question below or type your own.
       </div>
       <div class="faq-label">Common Portal Questions</div>
-      <button type="button" class="faq-chip" data-ans="Click 'Sign In with Magic Link' at the top of the portal and enter the email address from your order. We will send a one-click link to your inbox to load your live entities and PDFs.">How do I load my live entities?</button>
+      <button type="button" class="faq-chip" data-ans="Click 'Sign In with Email' at the top of the portal and enter the email address from your order. Your active companies, official notices, and upcoming deadlines will load right away.">How do I load my live entities?</button>
       <button type="button" class="faq-chip" data-ans="Official state notices and Service of Process scans are uploaded to your Document Vault the same business day we receive them, and we email you an instant alert.">How fast are official notices uploaded?</button>
       <button type="button" class="faq-chip" data-ans="Open the Compliance Calendar tab and click 'Request Filing' next to any upcoming deadline, or visit our order page to have our team handle your annual report.">How do I file an upcoming annual report?</button>
       <button type="button" class="faq-chip" data-ans="Go to Billing & Plans and click 'Add Another State' ($99/year per state) or 'Form New LLC' ($149 + state fee).">How do I add another state or form an LLC?</button>
@@ -1314,6 +1366,22 @@
   <script>
     (function () {
       const STORAGE_KEY = 'ncr_portal_email';
+      const PORTAL_DATA_ORIGIN = 'https://ncr-fulfillment-api-169888476861.us-central1.run.app';
+      const FETCH_TIMEOUT_MS = 8000;
+
+      const STATE_NAMES = {
+        AL: 'Alabama', AK: 'Alaska', AZ: 'Arizona', AR: 'Arkansas', CA: 'California',
+        CO: 'Colorado', CT: 'Connecticut', DE: 'Delaware', DC: 'District of Columbia',
+        FL: 'Florida', GA: 'Georgia', HI: 'Hawaii', ID: 'Idaho', IL: 'Illinois',
+        IN: 'Indiana', IA: 'Iowa', KS: 'Kansas', KY: 'Kentucky', LA: 'Louisiana',
+        ME: 'Maine', MD: 'Maryland', MA: 'Massachusetts', MI: 'Michigan', MN: 'Minnesota',
+        MS: 'Mississippi', MO: 'Missouri', MT: 'Montana', NE: 'Nebraska', NV: 'Nevada',
+        NH: 'New Hampshire', NJ: 'New Jersey', NM: 'New Mexico', NY: 'New York',
+        NC: 'North Carolina', ND: 'North Dakota', OH: 'Ohio', OK: 'Oklahoma', OR: 'Oregon',
+        PA: 'Pennsylvania', RI: 'Rhode Island', SC: 'South Carolina', SD: 'South Dakota',
+        TN: 'Tennessee', TX: 'Texas', UT: 'Utah', VT: 'Vermont', VA: 'Virginia',
+        WA: 'Washington', WV: 'West Virginia', WI: 'Wisconsin', WY: 'Wyoming'
+      };
 
       const SAMPLE_ENTITIES = [
         {
@@ -1322,7 +1390,8 @@
           state: 'Delaware',
           type: 'Limited Liability Company',
           standing: 'Good Standing',
-          renewal: 'Jun 01, 2027'
+          renewal: 'Jun 01, 2027',
+          officeNote: 'Registered Agent Active'
         },
         {
           id: 'ent-2',
@@ -1330,7 +1399,8 @@
           state: 'Texas',
           type: 'Limited Liability Company',
           standing: 'Due Soon',
-          renewal: 'Dec 18, 2026'
+          renewal: 'Dec 18, 2026',
+          officeNote: 'Registered Agent Active'
         },
         {
           id: 'ent-3',
@@ -1338,7 +1408,8 @@
           state: 'Wyoming',
           type: 'Limited Liability Company',
           standing: 'Good Standing',
-          renewal: 'May 01, 2027'
+          renewal: 'May 01, 2027',
+          officeNote: 'Registered Agent Active'
         },
         {
           id: 'ent-4',
@@ -1346,7 +1417,8 @@
           state: 'Florida',
           type: 'Limited Liability Company',
           standing: 'Due Soon',
-          renewal: 'Dec 28, 2026'
+          renewal: 'Dec 28, 2026',
+          officeNote: 'Registered Agent Active'
         }
       ];
 
@@ -1355,45 +1427,55 @@
           id: 'doc-1',
           title: 'Service of Process — Civil Notice Scan',
           category: 'State Notices',
+          isSop: true,
           entity: 'Bluebonnet Logistics Group LLC',
           state: 'Texas',
           date: 'Nov 29, 2026',
+          storageUrl: '',
           summary: 'Official legal notice received at your Texas registered office and scanned the same business day. Please review with your attorney promptly to meet response deadlines.'
         },
         {
           id: 'doc-2',
           title: 'Annual Report Reminder Notice',
           category: 'State Notices',
+          isSop: false,
           entity: 'Sunrise Hospitality Partners LLC',
           state: 'Florida',
           date: 'Nov 24, 2026',
+          storageUrl: '',
           summary: 'State reminder that your upcoming annual report is due soon. Filing on time keeps your business active and avoids late fees.'
         },
         {
           id: 'doc-3',
           title: 'Certificate of Formation — Filed Copy',
           category: 'Formation Docs',
+          isSop: false,
           entity: 'Summit Ridge Ventures LLC',
           state: 'Delaware',
           date: 'May 19, 2026',
+          storageUrl: '',
           summary: 'State-stamped formation record confirming Summit Ridge Ventures LLC is officially registered in Delaware.'
         },
         {
           id: 'doc-4',
           title: 'Articles of Organization — Approved',
           category: 'Formation Docs',
+          isSop: false,
           entity: 'Harborview Digital Holdings LLC',
           state: 'Wyoming',
           date: 'Apr 10, 2026',
+          storageUrl: '',
           summary: 'Approved Wyoming Articles of Organization and official Registered Agent appointment confirmation.'
         },
         {
           id: 'doc-5',
           title: 'Annual Report Filing Receipt',
           category: 'Annual Reports',
+          isSop: false,
           entity: 'Summit Ridge Ventures LLC',
           state: 'Delaware',
           date: 'Mar 02, 2026',
+          storageUrl: '',
           summary: 'Official confirmation that your annual report and state fee were received and accepted in good standing.'
         }
       ];
@@ -1429,6 +1511,195 @@
         }
       ];
 
+      // Active portal state
+      let activeMode = 'sample'; // 'sample' | 'live'
+      let activeEmail = '';
+      let fallbackReason = ''; // '' | 'empty' | 'error'
+      let isLoadingData = false;
+      let currentEntities = SAMPLE_ENTITIES.slice();
+      let currentDocs = SAMPLE_DOCS.slice();
+      let currentCalendar = SAMPLE_CALENDAR.slice();
+
+      // Formatting & Mapping Helpers
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function expandStateName(rawState) {
+        const cleaned = String(rawState || '').trim();
+        if (!cleaned) return 'United States';
+        const upper = cleaned.toUpperCase();
+        if (STATE_NAMES[upper]) return STATE_NAMES[upper];
+        return cleaned.charAt(0).toUpperCase() + cleaned.slice(1).toLowerCase();
+      }
+
+      function stateAbbrev(fullName) {
+        const target = String(fullName || '').trim().toLowerCase();
+        const codes = Object.keys(STATE_NAMES);
+        for (let i = 0; i < codes.length; i += 1) {
+          if (STATE_NAMES[codes[i]].toLowerCase() === target) return codes[i];
+        }
+        return String(fullName || '').slice(0, 2).toUpperCase();
+      }
+
+      function parseDateSafe(rawDate) {
+        const s = String(rawDate || '').trim();
+        if (!s) return null;
+        const isoDateOnly = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+        if (isoDateOnly) {
+          return new Date(Number(isoDateOnly[1]), Number(isoDateOnly[2]) - 1, Number(isoDateOnly[3]));
+        }
+        const parsed = new Date(s);
+        return Number.isNaN(parsed.getTime()) ? null : parsed;
+      }
+
+      function formatDisplayDate(rawDate) {
+        const d = parseDateSafe(rawDate);
+        if (!d) return String(rawDate || 'Scheduled');
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        const day = String(d.getDate()).padStart(2, '0');
+        return months[d.getMonth()] + ' ' + day + ', ' + d.getFullYear();
+      }
+
+      function isDueSoonDate(rawDate) {
+        const d = parseDateSafe(rawDate);
+        if (!d) return false;
+        const now = new Date();
+        const diffDays = (d.getTime() - now.getTime()) / (1000 * 60 * 60 * 24);
+        return diffDays <= 45;
+      }
+
+      function formatServiceType(rawType) {
+        const key = String(rawType || '').trim().toLowerCase();
+        if (key === 'registered_agent' || key === 'ra') return 'Registered Agent';
+        if (key === 'llc_formation' || key === 'llc') return 'Limited Liability Company';
+        if (key === 'corp_formation' || key === 'corporation') return 'Corporation';
+        if (key === 'annual_report') return 'Annual Report Service';
+        if (!key) return 'Registered Agent';
+        return key.replace(/_/g, ' ').replace(/\b\w/g, (ch) => ch.toUpperCase());
+      }
+
+      function mapEntityStanding(rawStatus, renewalDate) {
+        const st = String(rawStatus || '').trim().toLowerCase();
+        if (st.includes('due') || st.includes('past') || st.includes('action') || st.includes('pending')) {
+          return 'Due Soon';
+        }
+        if (isDueSoonDate(renewalDate)) return 'Due Soon';
+        return 'Good Standing';
+      }
+
+      function mapDocCategory(rawCategory, isSop) {
+        const cat = String(rawCategory || '').trim().toLowerCase();
+        if (isSop || cat === 'service_of_process' || cat === 'sop' || cat === 'state_notice' || cat === 'state_notices') {
+          return 'State Notices';
+        }
+        if (cat.includes('form') || cat.includes('article') || cat.includes('certificate')) {
+          return 'Formation Docs';
+        }
+        if (cat.includes('annual') || cat.includes('report') || cat.includes('franchise')) {
+          return 'Annual Reports';
+        }
+        return 'State Notices';
+      }
+
+      function mapCalendarStatus(rawStatus, dueDate) {
+        const st = String(rawStatus || '').trim().toLowerCase();
+        if (st === 'completed' || st === 'filed' || st === 'paid') return 'Good Standing';
+        if (st.includes('due') || st.includes('overdue') || st.includes('urgent') || st.includes('action')) {
+          return 'Due Soon';
+        }
+        return isDueSoonDate(dueDate) ? 'Due Soon' : 'Good Standing';
+      }
+
+      function safeHttpsUrl(rawUrl) {
+        const cleaned = String(rawUrl || '').trim();
+        if (/^https:\/\//i.test(cleaned)) return cleaned;
+        return '';
+      }
+
+      function mapLivePayload(entitiesRaw, docsRaw, eventsRaw) {
+        const entityLookup = {};
+        const mappedEntities = (Array.isArray(entitiesRaw) ? entitiesRaw : []).map((row) => {
+          const stateName = expandStateName(row.state);
+          const item = {
+            id: String(row.entity_id || ''),
+            name: String(row.business_name || 'Registered Company'),
+            state: stateName,
+            type: formatServiceType(row.service_type),
+            standing: mapEntityStanding(row.status, row.renewal_date),
+            renewal: formatDisplayDate(row.renewal_date),
+            officeNote: row.ra_office ? ('Registered Office: ' + String(row.ra_office)) : 'Registered Agent Active'
+          };
+          if (item.id) entityLookup[item.id] = item;
+          return item;
+        });
+
+        const mappedDocs = (Array.isArray(docsRaw) ? docsRaw : []).map((row) => {
+          const linked = entityLookup[row.entity_id] || null;
+          const titleText = String(row.title || 'Official Notice');
+          const rawCat = String(row.category || '').toLowerCase();
+          const isSop = Boolean(row.is_sop) || rawCat === 'service_of_process' || rawCat === 'sop' || titleText.toLowerCase().includes('service of process');
+          const displayCategory = mapDocCategory(rawCat, isSop);
+          const stateName = linked ? linked.state : 'United States';
+          const entityName = linked ? linked.name : 'Your Registered Company';
+          const summaryText = isSop
+            ? 'Urgent Service of Process legal notice received at your ' + stateName + ' registered office and scanned the same business day. Please share with your attorney promptly to meet response deadlines.'
+            : 'Official record received for ' + entityName + ' in ' + stateName + ' and stored in your secure Document Vault.';
+          return {
+            id: String(row.doc_id || ''),
+            title: titleText,
+            category: displayCategory,
+            isSop: isSop,
+            entity: entityName,
+            state: stateName,
+            date: formatDisplayDate(row.received_at),
+            storageUrl: safeHttpsUrl(row.storage_uri),
+            summary: summaryText
+          };
+        });
+
+        const mappedCalendar = (Array.isArray(eventsRaw) ? eventsRaw : []).map((row) => {
+          const linked = entityLookup[row.entity_id] || null;
+          const stateName = linked ? linked.state : 'United States';
+          const entityName = linked ? linked.name : 'Your Registered Company';
+          return {
+            entity: entityName,
+            state: stateName,
+            filing: String(row.title || 'Annual Compliance Filing'),
+            dueDate: formatDisplayDate(row.due_date),
+            status: mapCalendarStatus(row.status, row.due_date)
+          };
+        });
+
+        return {
+          entities: mappedEntities,
+          docs: mappedDocs,
+          calendar: mappedCalendar
+        };
+      }
+
+      async function fetchJsonWithTimeout(url, timeoutMs) {
+        const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+        try {
+          const resp = await fetch(url, {
+            method: 'GET',
+            headers: { Accept: 'application/json' },
+            signal: controller ? controller.signal : undefined
+          });
+          if (!resp.ok) {
+            throw new Error('Request returned status ' + resp.status);
+          }
+          return await resp.json();
+        } finally {
+          if (timer) clearTimeout(timer);
+        }
+      }
+
       // Tab Navigation
       const navButtons = document.querySelectorAll('.nav-btn');
       const tabPanels = document.querySelectorAll('.tab-panel');
@@ -1457,15 +1728,6 @@
         sidebar.classList.toggle('mobile-open');
       });
 
-      // Helper for safe text
-      function escapeHtml(str) {
-        return String(str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
-      }
-
       function statusBadge(status) {
         if (status === 'Due Soon') {
           return '<span class="badge badge-warn"><span class="badge-dot"></span>Due Soon</span>';
@@ -1473,15 +1735,78 @@
         return '<span class="badge badge-good"><span class="badge-dot"></span>Good Standing</span>';
       }
 
-      // Render Entities
+      // Dynamic KPIs, Nav Counts, State Filter & Billing Meta
+      const navEntityCount = document.getElementById('navEntityCount');
+      const navDocCount = document.getElementById('navDocCount');
+      const navDueCount = document.getElementById('navDueCount');
+      const kpiActiveCount = document.getElementById('kpiActiveCount');
+      const kpiActiveSub = document.getElementById('kpiActiveSub');
+      const kpiStatesCount = document.getElementById('kpiStatesCount');
+      const kpiStatesList = document.getElementById('kpiStatesList');
+      const kpiDueCount = document.getElementById('kpiDueCount');
+      const kpiDueSub = document.getElementById('kpiDueSub');
+      const billingStatesVal = document.getElementById('billingStatesVal');
       const entitySearch = document.getElementById('entitySearch');
       const entityStateFilter = document.getElementById('entityStateFilter');
       const entitiesTableBody = document.getElementById('entitiesTableBody');
 
+      function syncStateFilterOptions() {
+        const previousVal = entityStateFilter.value;
+        const uniqueStates = Array.from(new Set(currentEntities.map((e) => e.state))).sort();
+        entityStateFilter.innerHTML = '<option value="all">All States</option>' +
+          uniqueStates.map((st) => '<option value="' + escapeHtml(st) + '">' + escapeHtml(st) + '</option>').join('');
+        if (uniqueStates.includes(previousVal)) {
+          entityStateFilter.value = previousVal;
+        } else {
+          entityStateFilter.value = 'all';
+        }
+      }
+
+      function syncSummaryMetrics() {
+        const entityTotal = currentEntities.length;
+        const docTotal = currentDocs.length;
+        const uniqueStates = Array.from(new Set(currentEntities.map((e) => e.state))).sort();
+        const dueSoonTotal = currentCalendar.filter((c) => c.status === 'Due Soon').length;
+
+        navEntityCount.textContent = String(entityTotal);
+        navDocCount.textContent = String(docTotal);
+        if (dueSoonTotal > 0) {
+          navDueCount.textContent = dueSoonTotal + ' Due';
+          navDueCount.classList.add('warn');
+        } else {
+          navDueCount.textContent = String(currentCalendar.length);
+          navDueCount.classList.remove('warn');
+        }
+
+        kpiActiveCount.textContent = String(entityTotal);
+        kpiActiveSub.textContent = entityTotal === 1
+          ? 'Covered with active Registered Agent service'
+          : 'All covered with Registered Agent service';
+
+        kpiStatesCount.textContent = String(uniqueStates.length);
+        kpiStatesList.textContent = uniqueStates.length > 0 ? uniqueStates.join(', ') : 'No active states yet';
+
+        if (dueSoonTotal > 0) {
+          kpiDueCount.textContent = dueSoonTotal + ' Due Soon';
+          kpiDueSub.textContent = 'Upcoming filing due within 45 days';
+        } else if (currentCalendar.length > 0) {
+          kpiDueCount.textContent = 'All Clear';
+          kpiDueSub.textContent = 'Next deadline: ' + currentCalendar[0].dueDate;
+        } else {
+          kpiDueCount.textContent = 'All Clear';
+          kpiDueSub.textContent = 'No upcoming filings scheduled yet';
+        }
+
+        const abbrevs = uniqueStates.map(stateAbbrev).join(', ');
+        billingStatesVal.textContent = uniqueStates.length + (uniqueStates.length === 1 ? ' State' : ' States') +
+          (abbrevs ? ' (' + abbrevs + ')' : '');
+      }
+
+      // Render Entities
       function renderEntities() {
         const q = entitySearch.value.trim().toLowerCase();
         const st = entityStateFilter.value;
-        const rows = SAMPLE_ENTITIES.filter((e) => {
+        const rows = currentEntities.filter((e) => {
           const matchState = st === 'all' || e.state === st;
           const matchQuery = !q || e.name.toLowerCase().includes(q) || e.type.toLowerCase().includes(q) || e.state.toLowerCase().includes(q);
           return matchState && matchQuery;
@@ -1494,7 +1819,7 @@
 
         entitiesTableBody.innerHTML = rows.map((e) => (
           '<tr>' +
-            '<td><span class="entity-name">' + escapeHtml(e.name) + '</span><span class="entity-sub">Registered Agent Active</span></td>' +
+            '<td><span class="entity-name">' + escapeHtml(e.name) + '</span><span class="entity-sub">' + escapeHtml(e.officeNote || 'Registered Agent Active') + '</span></td>' +
             '<td>' + escapeHtml(e.state) + '</td>' +
             '<td>' + escapeHtml(e.type) + '</td>' +
             '<td>' + statusBadge(e.standing) + '</td>' +
@@ -1539,30 +1864,49 @@
 
       function renderDocs() {
         const q = docSearch.value.trim().toLowerCase();
-        const rows = SAMPLE_DOCS.filter((d) => {
-          const matchCat = activeDocCat === 'All' || d.category === activeDocCat;
+        const rows = currentDocs.filter((d) => {
+          let matchCat = false;
+          if (activeDocCat === 'All') {
+            matchCat = true;
+          } else if (activeDocCat === 'Service of Process') {
+            matchCat = Boolean(d.isSop);
+          } else {
+            matchCat = d.category === activeDocCat;
+          }
           const matchQuery = !q || d.title.toLowerCase().includes(q) || d.entity.toLowerCase().includes(q) || d.state.toLowerCase().includes(q);
           return matchCat && matchQuery;
         });
 
         if (rows.length === 0) {
-          docsTableBody.innerHTML = '<tr><td colspan="5" class="empty-state">No documents match your filter.</td></tr>';
+          const emptyMsg = currentDocs.length === 0
+            ? 'No official notices or documents have been uploaded yet. Same-day scans will appear here automatically.'
+            : 'No documents match your filter.';
+          docsTableBody.innerHTML = '<tr><td colspan="5" class="empty-state">' + escapeHtml(emptyMsg) + '</td></tr>';
           return;
         }
 
-        docsTableBody.innerHTML = rows.map((d) => (
-          '<tr>' +
-            '<td><span class="entity-name">' + escapeHtml(d.title) + '</span></td>' +
-            '<td><span class="badge badge-neutral">' + escapeHtml(d.category) + '</span></td>' +
-            '<td><span class="entity-name">' + escapeHtml(d.entity) + '</span><span class="entity-sub">' + escapeHtml(d.state) + '</span></td>' +
-            '<td>' + escapeHtml(d.date) + '</td>' +
-            '<td><button type="button" class="btn btn-secondary btn-sm preview-doc-btn" data-doc-id="' + escapeHtml(d.id) + '">Preview</button></td>' +
-          '</tr>'
-        )).join('');
+        docsTableBody.innerHTML = rows.map((d) => {
+          const rowClass = d.isSop ? ' class="sop-row"' : '';
+          const catBadge = d.isSop
+            ? '<span class="badge badge-sop"><span class="badge-dot"></span>Service of Process</span>'
+            : '<span class="badge badge-neutral">' + escapeHtml(d.category) + '</span>';
+          const sopTag = d.isSop
+            ? '<span class="sop-inline-tag">Priority Legal Notice · Same-Day Scan</span>'
+            : '';
+          return (
+            '<tr' + rowClass + '>' +
+              '<td><span class="entity-name">' + escapeHtml(d.title) + '</span>' + sopTag + '</td>' +
+              '<td>' + catBadge + '</td>' +
+              '<td><span class="entity-name">' + escapeHtml(d.entity) + '</span><span class="entity-sub">' + escapeHtml(d.state) + '</span></td>' +
+              '<td>' + escapeHtml(d.date) + '</td>' +
+              '<td><button type="button" class="btn btn-secondary btn-sm preview-doc-btn" data-doc-id="' + escapeHtml(d.id) + '">Preview</button></td>' +
+            '</tr>'
+          );
+        }).join('');
 
         docsTableBody.querySelectorAll('.preview-doc-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
-            const doc = SAMPLE_DOCS.find((item) => item.id === btn.getAttribute('data-doc-id'));
+            const doc = currentDocs.find((item) => item.id === btn.getAttribute('data-doc-id'));
             if (doc) openDocModal(doc);
           });
         });
@@ -1575,15 +1919,37 @@
       const closeDocModalBtn = document.getElementById('closeDocModalBtn');
       const closeDocModalFootBtn = document.getElementById('closeDocModalFootBtn');
       const docModalSignInBtn = document.getElementById('docModalSignInBtn');
+      const docModalDownloadLink = document.getElementById('docModalDownloadLink');
+      const docPreviewNote = document.getElementById('docPreviewNote');
 
       function openDocModal(doc) {
         document.getElementById('docModalTitle').textContent = doc.title;
         document.getElementById('docPreviewEntity').textContent = doc.entity;
         document.getElementById('docPreviewState').textContent = doc.state;
-        document.getElementById('docPreviewCategory').textContent = doc.category;
+        document.getElementById('docPreviewCategory').textContent = doc.isSop ? 'Service of Process' : doc.category;
         document.getElementById('docPreviewDate').textContent = doc.date;
         document.getElementById('docPreviewHeading').textContent = doc.title;
         document.getElementById('docPreviewSummary').textContent = doc.summary;
+
+        if (activeMode === 'live') {
+          docModalSignInBtn.style.display = 'none';
+          if (doc.storageUrl) {
+            docModalDownloadLink.href = doc.storageUrl;
+            docModalDownloadLink.textContent = 'Open Document';
+            docModalDownloadLink.style.display = 'inline-flex';
+            docPreviewNote.textContent = 'Delivered same-day to your secure Document Vault. Click Open Document to view or save your file.';
+          } else {
+            docModalDownloadLink.href = 'mailto:ops@nationalcorporateregistry.com?subject=' + encodeURIComponent('Document Copy Request — ' + doc.title);
+            docModalDownloadLink.textContent = 'Request Copy by Email';
+            docModalDownloadLink.style.display = 'inline-flex';
+            docPreviewNote.textContent = 'Recorded in your secure Document Vault. Need an emailed PDF copy? Click Request Copy by Email and our team will send it promptly.';
+          }
+        } else {
+          docModalDownloadLink.style.display = 'none';
+          docModalSignInBtn.style.display = 'inline-flex';
+          docPreviewNote.textContent = 'Delivered same-day to your secure online vault. Sign in with your portal email to view full scans for your live companies.';
+        }
+
         docModal.classList.add('open');
       }
 
@@ -1615,9 +1981,12 @@
       });
 
       function renderCalendar() {
-        const rows = SAMPLE_CALENDAR.filter((c) => activeCalStatus === 'All' || c.status === activeCalStatus);
+        const rows = currentCalendar.filter((c) => activeCalStatus === 'All' || c.status === activeCalStatus);
         if (rows.length === 0) {
-          calendarTableBody.innerHTML = '<tr><td colspan="6" class="empty-state">No deadlines in this category.</td></tr>';
+          const emptyMsg = currentCalendar.length === 0
+            ? 'No compliance deadlines scheduled yet. Your annual report dates will appear here automatically.'
+            : 'No deadlines in this category.';
+          calendarTableBody.innerHTML = '<tr><td colspan="6" class="empty-state">' + escapeHtml(emptyMsg) + '</td></tr>';
           return;
         }
         calendarTableBody.innerHTML = rows.map((c) => (
@@ -1632,55 +2001,149 @@
         )).join('');
       }
 
-      // Magic-Link Sign-In Modal & State
+      function renderAllViews() {
+        syncStateFilterOptions();
+        syncSummaryMetrics();
+        renderEntities();
+        renderDocs();
+        renderCalendar();
+      }
+
+      // Email Sign-In Modal, Live Data Loader & Banner State
       const signInModal = document.getElementById('signInModal');
       const signInForm = document.getElementById('signInForm');
       const portalEmailInput = document.getElementById('portalEmailInput');
       const signInConfirmBox = document.getElementById('signInConfirmBox');
+      const submitSignInBtn = document.getElementById('submitSignInBtn');
+      const previewBanner = document.getElementById('previewBanner');
+      const previewPill = document.getElementById('previewPill');
+      const previewBannerMsg = document.getElementById('previewBannerMsg');
+      const bannerRefreshBtn = document.getElementById('bannerRefreshBtn');
       const bannerSignInBtn = document.getElementById('bannerSignInBtn');
       const bannerSignOutBtn = document.getElementById('bannerSignOutBtn');
       const sidebarSignInBtn = document.getElementById('sidebarSignInBtn');
       const closeSignInBtn = document.getElementById('closeSignInBtn');
       const cancelSignInBtn = document.getElementById('cancelSignInBtn');
-      const previewPill = document.getElementById('previewPill');
-      const previewBannerMsg = document.getElementById('previewBannerMsg');
       const sidebarAcctLabel = document.getElementById('sidebarAcctLabel');
       const sidebarAcctEmail = document.getElementById('sidebarAcctEmail');
 
+      function setSampleFallback(reason) {
+        activeMode = 'sample';
+        fallbackReason = reason || '';
+        currentEntities = SAMPLE_ENTITIES.slice();
+        currentDocs = SAMPLE_DOCS.slice();
+        currentCalendar = SAMPLE_CALENDAR.slice();
+      }
+
       function syncAuthUI() {
-        let savedEmail = '';
-        try {
-          savedEmail = localStorage.getItem(STORAGE_KEY) || '';
-        } catch (err) {
-          savedEmail = '';
-        }
-        if (savedEmail) {
-          previewPill.textContent = 'Magic Link Sent';
-          previewBannerMsg.textContent = 'Signed in preview for ' + savedEmail + ' — Check your inbox for your secure link to load live entity records.';
-          bannerSignInBtn.textContent = 'Resend Link';
+        if (activeMode === 'live' && activeEmail) {
+          previewBanner.classList.remove('sample-mode');
+          previewPill.className = 'preview-pill live';
+          previewPill.innerHTML = '<span class="preview-pill-dot" aria-hidden="true"></span>Live Account';
+          previewBannerMsg.textContent = 'Signed in as ' + activeEmail + ' · Showing your active companies, official notices, and compliance deadlines.';
+          bannerRefreshBtn.style.display = 'inline-flex';
+          bannerRefreshBtn.disabled = isLoadingData;
+          bannerRefreshBtn.textContent = isLoadingData ? 'Refreshing...' : 'Refresh';
+          bannerSignInBtn.textContent = 'Switch Email';
+          bannerSignOutBtn.style.display = 'inline-flex';
+          sidebarAcctLabel.textContent = 'Live Account';
+          sidebarAcctEmail.textContent = activeEmail;
+          sidebarSignInBtn.textContent = 'Switch Email';
+        } else if (activeEmail) {
+          previewBanner.classList.add('sample-mode');
+          previewPill.className = 'preview-pill sample';
+          previewPill.innerHTML = '<span class="preview-pill-dot" aria-hidden="true"></span>Sample Preview';
+          if (isLoadingData) {
+            previewBannerMsg.textContent = 'Loading account records for ' + activeEmail + '...';
+          } else if (fallbackReason === 'error') {
+            previewBannerMsg.textContent = 'Signed in as ' + activeEmail + ' · Showing a sample preview while we reconnect to your account.';
+          } else {
+            previewBannerMsg.textContent = 'No active companies found for ' + activeEmail + ' yet · Showing a sample preview so you can explore the portal.';
+          }
+          bannerRefreshBtn.style.display = 'inline-flex';
+          bannerRefreshBtn.disabled = isLoadingData;
+          bannerRefreshBtn.textContent = isLoadingData ? 'Refreshing...' : 'Refresh';
+          bannerSignInBtn.textContent = 'Switch Email';
           bannerSignOutBtn.style.display = 'inline-flex';
           sidebarAcctLabel.textContent = 'Portal Email';
-          sidebarAcctEmail.textContent = savedEmail;
-          sidebarSignInBtn.textContent = 'Change Email';
+          sidebarAcctEmail.textContent = activeEmail;
+          sidebarSignInBtn.textContent = 'Switch Email';
         } else {
-          previewPill.textContent = 'Demo Preview';
-          previewBannerMsg.textContent = 'Demo Preview — Sign in with your portal email to load your live entities.';
-          bannerSignInBtn.textContent = 'Sign In with Magic Link';
+          previewBanner.classList.add('sample-mode');
+          previewPill.className = 'preview-pill sample';
+          previewPill.innerHTML = '<span class="preview-pill-dot" aria-hidden="true"></span>Sample Preview';
+          previewBannerMsg.textContent = 'Sign in with your portal email to load your live companies, notices, and deadlines.';
+          bannerRefreshBtn.style.display = 'none';
+          bannerSignInBtn.textContent = 'Sign In with Email';
           bannerSignOutBtn.style.display = 'none';
           sidebarAcctLabel.textContent = 'Portal Access';
-          sidebarAcctEmail.textContent = 'Demo Preview Mode';
+          sidebarAcctEmail.textContent = 'Sample Preview Mode';
           sidebarSignInBtn.textContent = 'Sign In with Email';
+        }
+      }
+
+      async function loadAccountData(email) {
+        const cleaned = String(email || '').trim().toLowerCase();
+        if (!cleaned) {
+          activeEmail = '';
+          setSampleFallback('');
+          renderAllViews();
+          syncAuthUI();
+          return false;
+        }
+
+        activeEmail = cleaned;
+        isLoadingData = true;
+        syncAuthUI();
+
+        const encoded = encodeURIComponent(cleaned);
+        const entitiesUrl = PORTAL_DATA_ORIGIN + '/api/ncr/entities?email=' + encoded;
+        const docsUrl = PORTAL_DATA_ORIGIN + '/api/ncr/documents?email=' + encoded;
+        const calendarUrl = PORTAL_DATA_ORIGIN + '/api/ncr/calendar?email=' + encoded;
+
+        try {
+          const results = await Promise.all([
+            fetchJsonWithTimeout(entitiesUrl, FETCH_TIMEOUT_MS),
+            fetchJsonWithTimeout(docsUrl, FETCH_TIMEOUT_MS),
+            fetchJsonWithTimeout(calendarUrl, FETCH_TIMEOUT_MS)
+          ]);
+
+          const entitiesData = results[0] || {};
+          const docsData = results[1] || {};
+          const calendarData = results[2] || {};
+          const rawEntities = Array.isArray(entitiesData.entities) ? entitiesData.entities : [];
+
+          if (rawEntities.length >= 1) {
+            const mapped = mapLivePayload(rawEntities, docsData.documents, calendarData.events);
+            activeMode = 'live';
+            fallbackReason = '';
+            currentEntities = mapped.entities;
+            currentDocs = mapped.docs;
+            currentCalendar = mapped.calendar;
+            isLoadingData = false;
+            renderAllViews();
+            syncAuthUI();
+            return true;
+          }
+
+          setSampleFallback('empty');
+          isLoadingData = false;
+          renderAllViews();
+          syncAuthUI();
+          return false;
+        } catch (err) {
+          setSampleFallback('error');
+          isLoadingData = false;
+          renderAllViews();
+          syncAuthUI();
+          return false;
         }
       }
 
       function openSignInModal() {
         signInConfirmBox.classList.remove('show');
         signInConfirmBox.textContent = '';
-        try {
-          portalEmailInput.value = localStorage.getItem(STORAGE_KEY) || '';
-        } catch (err) {
-          portalEmailInput.value = '';
-        }
+        portalEmailInput.value = activeEmail || '';
         signInModal.classList.add('open');
         portalEmailInput.focus();
       }
@@ -1697,27 +2160,51 @@
         if (e.target === signInModal) closeSignInModal();
       });
 
+      bannerRefreshBtn.addEventListener('click', () => {
+        if (activeEmail && !isLoadingData) {
+          loadAccountData(activeEmail);
+        }
+      });
+
       bannerSignOutBtn.addEventListener('click', () => {
         try {
           localStorage.removeItem(STORAGE_KEY);
         } catch (err) {
           // ignore storage errors
         }
+        activeEmail = '';
+        setSampleFallback('');
+        renderAllViews();
         syncAuthUI();
       });
 
-      signInForm.addEventListener('submit', (e) => {
+      signInForm.addEventListener('submit', async (e) => {
         e.preventDefault();
-        const email = portalEmailInput.value.trim();
+        const email = portalEmailInput.value.trim().toLowerCase();
         if (!email) return;
         try {
           localStorage.setItem(STORAGE_KEY, email);
         } catch (err) {
           // ignore storage errors
         }
-        signInConfirmBox.textContent = 'We sent a magic sign-in link to ' + email + '. Check your inbox and click the link to open your live entity records.';
+        submitSignInBtn.disabled = true;
+        submitSignInBtn.textContent = 'Loading...';
+        signInConfirmBox.textContent = 'Checking your National Corporate Registry account...';
         signInConfirmBox.classList.add('show');
-        syncAuthUI();
+
+        const loadedLive = await loadAccountData(email);
+
+        submitSignInBtn.disabled = false;
+        submitSignInBtn.textContent = 'Load My Account';
+
+        if (loadedLive) {
+          closeSignInModal();
+        } else {
+          signInConfirmBox.textContent = fallbackReason === 'error'
+            ? 'We could not reach your account right now, so we kept the Sample Preview open. You can click Refresh anytime.'
+            : 'No active companies were found for ' + email + ' yet. We kept the Sample Preview open so you can explore the portal.';
+          signInConfirmBox.classList.add('show');
+        }
       });
 
       // Ask AI Sidecar Drawer
@@ -1749,7 +2236,7 @@
         const text = aiQuestionInput.value.trim().toLowerCase();
         if (!text) return;
         if (text.includes('sign') || text.includes('login') || text.includes('magic') || text.includes('live')) {
-          aiReplyBox.textContent = 'Click "Sign In with Magic Link" at the top of the portal and enter your order email. We will send a one-click link to load your live entities.';
+          aiReplyBox.textContent = 'Click "Sign In with Email" at the top of the portal and enter your order email to load your active companies, official notices, and deadlines.';
         } else if (text.includes('doc') || text.includes('notice') || text.includes('scan') || text.includes('process')) {
           aiReplyBox.textContent = 'Official state notices and Service of Process scans are uploaded to your Document Vault the same business day we receive them.';
         } else if (text.includes('price') || text.includes('cost') || text.includes('bill') || text.includes('state') || text.includes('llc')) {
@@ -1772,11 +2259,27 @@
         }
       });
 
-      // Initial render
-      renderEntities();
-      renderDocs();
-      renderCalendar();
-      syncAuthUI();
+      // Initial render & auto-load saved or URL email
+      renderAllViews();
+      let initialEmail = '';
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const queryEmail = (params.get('email') || '').trim().toLowerCase();
+        if (queryEmail) {
+          initialEmail = queryEmail;
+          localStorage.setItem(STORAGE_KEY, queryEmail);
+        } else {
+          initialEmail = (localStorage.getItem(STORAGE_KEY) || '').trim().toLowerCase();
+        }
+      } catch (err) {
+        initialEmail = '';
+      }
+
+      if (initialEmail) {
+        loadAccountData(initialEmail);
+      } else {
+        syncAuthUI();
+      }
     })();
   </script>
 </body>
