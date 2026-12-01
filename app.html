@@ -1,754 +1,1783 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>National Corporate Registry — Pan-American Business Formation & Registered Agent</title>
-  
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-  
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              50: '#f0f5fa',
-              100: '#e1ebf5',
-              500: '#005a9c',
-              600: '#00487d',
-              700: '#00375f',
-              800: '#002540',
-              900: '#001423',
-            },
-            accent: {
-              500: '#d97706',
-              600: '#b45309',
-            },
-            surface: {
-              50: '#f8fafc',
-              100: '#f1f5f9',
-              800: '#1e293b',
-              900: '#0f172a',
-            }
-          },
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          }
-        }
-      }
-    }
-  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Client Portal — National Corporate Registry</title>
+  <meta name="description" content="Manage your business entities, official state notices, compliance deadlines, and Registered Agent plans in one place." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    .gradient-hero {
-      background: radial-gradient(circle at 50% 0%, #1e3a8a 0%, #0f172a 75%);
+    :root {
+      --bg: #ffffff;
+      --rail: #f7f7f7;
+      --border: #e1e3e7;
+      --text: #1b1b1b;
+      --muted: #5a6169;
+      --emerald: #00644c;
+      --emerald-hover: #003226;
+      --mint-bg: #f5fffc;
+      --mint-border: #ccece3;
+      --mint-accent: #00c798;
+      --warn-bg: #fff9eb;
+      --warn-border: #f3d999;
+      --warn-text: #8a5a00;
+      --shadow: 0 4px 20px 0 #f2f7f6;
+      --radius: 16px;
+      --radius-sm: 10px;
     }
-    .glass-card {
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(12px);
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
-    .dark .glass-card {
-      background: rgba(30, 41, 59, 0.9);
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; }
+
+    /* Top Status Bar */
+    .status-bar {
+      background: var(--text);
+      color: #ffffff;
+      font-size: 13px;
+      padding: 8px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .status-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--mint-accent);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .status-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      color: #d6dbe0;
+      font-size: 12.5px;
+    }
+    .status-right a:hover { color: #ffffff; text-decoration: underline; }
+
+    /* App Shell Layout */
+    .portal-shell {
+      display: grid;
+      grid-template-columns: 264px 1fr;
+      flex: 1;
+      min-height: calc(100vh - 38px);
+    }
+
+    /* Left Sidebar Rail */
+    .sidebar {
+      background: var(--rail);
+      border-right: 1px solid var(--border);
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 6px;
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--emerald);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+    .brand-text strong {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .brand-text span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .nav-section-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      padding: 0 10px;
+      margin-bottom: 6px;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .nav-btn:hover {
+      background: #ffffff;
+      color: var(--text);
+    }
+    .nav-btn.active {
+      background: #ffffff;
+      color: var(--emerald);
+      font-weight: 600;
+      border-color: var(--border);
+      box-shadow: var(--shadow);
+    }
+    .nav-btn-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-icon {
+      width: 18px;
+      height: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .nav-count {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--mint-bg);
+      color: var(--emerald);
+      border: 1px solid var(--mint-border);
+    }
+    .nav-count.warn {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-color: var(--warn-border);
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .account-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .account-card .acct-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .account-card .acct-email {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-word;
+    }
+    .sidebar-links {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--muted);
+      padding: 0 4px;
+    }
+    .sidebar-links a:hover { color: var(--emerald); }
+
+    /* Main Content Area */
+    .main-area {
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .mobile-topbar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      background: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .content-wrap {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px 32px 72px;
+      flex: 1;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--emerald);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--emerald-hover); }
+    .btn-secondary {
+      background: var(--mint-bg);
+      color: var(--emerald);
+      border: 1px solid var(--emerald);
+    }
+    .btn-secondary:hover { background: #e6faf3; }
+    .btn-ghost {
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--emerald); color: var(--emerald); }
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 12.5px;
+      border-radius: 8px;
+    }
+
+    /* Demo Preview Banner */
+    .preview-banner {
+      background: var(--mint-bg);
+      border: 1px solid var(--mint-border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .preview-banner-text {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+    .preview-pill {
+      background: var(--emerald);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    /* View Header */
+    .view-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    .view-header h1 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+    .view-header p {
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Cards & KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+    .kpi-card .kpi-label {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .kpi-card .kpi-value {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--emerald);
+      letter-spacing: -0.02em;
+    }
+    .kpi-card .kpi-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Toolbar / Filter Bar */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+    .input, .select {
+      padding: 9px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    .input:focus, .select:focus {
+      border-color: var(--emerald);
+    }
+    .search-input {
+      min-width: 240px;
+      flex: 1;
+      max-width: 340px;
+    }
+
+    /* Filter Chips */
+    .chip-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .chip {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .chip:hover {
+      border-color: var(--emerald);
+      color: var(--emerald);
+    }
+    .chip.active {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    /* Tables */
+    .table-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .table-scroll {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    thead {
+      background: var(--rail);
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      text-align: left;
+      padding: 12px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+    td {
+      padding: 15px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #fbfdfc; }
+
+    .entity-name {
+      font-weight: 600;
+      color: var(--text);
+      display: block;
+    }
+    .entity-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge-good {
+      background: var(--mint-bg);
+      color: var(--emerald);
+      border: 1px solid var(--mint-border);
+    }
+    .badge-warn {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid var(--warn-border);
+    }
+    .badge-neutral {
+      background: var(--rail);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    /* Billing Layout */
+    .billing-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+    .plan-highlight {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .plan-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .plan-price {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--emerald);
+      letter-spacing: -0.02em;
+    }
+    .plan-price span {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .plan-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .plan-meta-item .lbl {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .plan-meta-item .val {
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .action-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      justify-content: space-between;
+    }
+    .support-box {
+      background: var(--rail);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .support-box strong { color: var(--text); display: block; margin-bottom: 4px; }
+    .support-box a { color: var(--emerald); font-weight: 600; }
+    .support-box a:hover { text-decoration: underline; }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Tab Panels */
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Portal Footer */
+    .portal-footer {
+      border-top: 1px solid var(--border);
+      padding: 18px 32px;
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--bg);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(27, 27, 27, 0.45);
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+      width: 100%;
+      max-width: 480px;
+      overflow: hidden;
+    }
+    .modal-card.wide { max-width: 600px; }
+    .modal-head {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .modal-head h2 {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+    .icon-close {
+      background: none;
+      border: none;
+      font-size: 18px;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+    .icon-close:hover { background: var(--rail); color: var(--text); }
+    .modal-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .modal-body p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .form-field label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .modal-alert {
+      background: var(--mint-bg);
+      border: 1px solid var(--mint-border);
+      color: var(--emerald);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 13.5px;
+      display: none;
+    }
+    .modal-alert.show { display: block; }
+
+    .doc-preview-sheet {
+      background: var(--rail);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 13.5px;
+    }
+    .doc-preview-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .doc-preview-meta div span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .doc-preview-meta div strong {
+      font-size: 13px;
+      color: var(--text);
+    }
+    .modal-foot {
+      padding: 14px 22px;
+      border-top: 1px solid var(--border);
+      background: var(--rail);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* Floating Bottom-Right Ask AI Sidecar */
+    .ask-ai-fab {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 60;
+      background: var(--emerald);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0, 100, 76, 0.28);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .ask-ai-fab:hover {
+      background: var(--emerald-hover);
+      transform: translateY(-1px);
+    }
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(27, 27, 27, 0.35);
+      z-index: 70;
+      display: none;
+    }
+    .drawer-backdrop.open { display: block; }
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 390px;
+      max-width: calc(100vw - 20px);
+      background: #ffffff;
+      border-left: 1px solid var(--border);
+      z-index: 75;
+      transform: translateX(100%);
+      transition: transform 0.22s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .drawer-body {
+      padding: 18px 20px;
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .ai-reply {
+      background: var(--mint-bg);
+      border: 1px solid var(--mint-border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 13.5px;
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .faq-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .faq-chip {
+      text-align: left;
+      background: var(--rail);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .faq-chip:hover {
+      border-color: var(--emerald);
+      background: var(--mint-bg);
+      color: var(--emerald);
+    }
+    .drawer-foot {
+      padding: 14px 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+    }
+    .drawer-foot .input { flex: 1; }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .portal-shell { grid-template-columns: 1fr; }
+      .sidebar {
+        display: none;
+        position: fixed;
+        inset: 0 auto 0 0;
+        width: 270px;
+        z-index: 65;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+      }
+      .sidebar.mobile-open { display: flex; }
+      .mobile-topbar { display: flex; }
+      .content-wrap { padding: 20px 16px 88px; }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .billing-grid { grid-template-columns: 1fr; }
+      .plan-meta { grid-template-columns: 1fr; }
+      .portal-footer { padding: 16px; }
     }
   </style>
 </head>
-<body class="bg-surface-50 text-slate-900 font-sans antialiased min-h-screen flex flex-col">
-
-  <!-- TOP STATUTORY NOTICE BAR -->
-  <aside class="bg-brand-900 text-brand-100 text-xs py-2 px-4 border-b border-brand-800" aria-label="Statutory compliance notice">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
-      <div class="flex items-center gap-2">
-        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span>Official 50-State Statutory Representation Network &middot; Texas Registered Agent #0803450153</span>
-      </div>
-      <div class="flex items-center gap-4 text-slate-300">
-        <span>Legal Underwriting: <strong class="text-white">Antochi Law PLLC</strong></span>
-        <span>&middot;</span>
-        <span>Tech Infrastructure: <strong class="text-white">Amicus Technology</strong></span>
-      </div>
+<body>
+  <!-- Top Status Bar -->
+  <div class="status-bar">
+    <div class="status-left">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span>National Corporate Registry Client Portal · 50-State Coverage &amp; Same-Day Notice Delivery</span>
     </div>
-  </aside>
-
-  <!-- NAVIGATION -->
-  <nav class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm" aria-label="Main navigation">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-      <div class="flex items-center gap-3 cursor-pointer" onclick="switchView('landing')">
-        <div class="w-11 h-11 bg-brand-700 rounded-lg flex items-center justify-center text-white font-bold text-xl shadow-md border border-brand-600">
-          🏛️
-        </div>
-        <div>
-          <span class="text-xl font-extrabold tracking-tight text-brand-900 block leading-tight">NATIONAL CORPORATE REGISTRY</span>
-          <span class="text-xs font-semibold tracking-wider text-slate-500 uppercase">Pan-American Entity Services</span>
-        </div>
-      </div>
-
-      <div class="hidden md:flex items-center gap-8 font-medium text-sm text-slate-700">
-        <a href="#formation" onclick="switchView('wizard')" class="hover:text-brand-600 transition">Start an LLC</a>
-        <a href="#registered-agent" class="hover:text-brand-600 transition">Registered Agent</a>
-        <a href="#privacy-shield" class="hover:text-brand-600 transition">Address Privacy Shield</a>
-        <a href="#business-identity" class="hover:text-brand-600 transition">Business Identity</a>
-        <a href="#pricing" class="hover:text-brand-600 transition">50-State Fees</a>
-      </div>
-
-      <div class="flex items-center gap-3">
-        <button onclick="switchView('portal')" class="px-4 py-2 text-sm font-semibold text-brand-700 hover:bg-brand-50 rounded-lg transition border border-brand-200 flex items-center gap-2">
-          <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Client Portal
-        </button>
-        <button onclick="switchView('wizard')" class="px-5 py-2.5 text-sm font-bold text-white bg-brand-600 hover:bg-brand-700 rounded-lg shadow-sm hover:shadow transition flex items-center gap-2">
-          <span>Form Company</span>
-          <i data-lucide="arrow-right" class="w-4 h-4"></i>
-        </button>
-      </div>
+    <div class="status-right">
+      <a href="./index.html">Back to Main Site</a>
+      <span>Support: (945) 347-6943</span>
     </div>
-  </nav>
+  </div>
 
-  <!-- MAIN CONTENT CONTAINER -->
-  <main class="flex-grow">
-    
-    <!-- VIEW 1: LANDING PAGE -->
-    <section id="view-landing" class="block">
-      <!-- HERO -->
-      <div class="gradient-hero text-white pt-20 pb-28 px-4 relative overflow-hidden">
-        <div class="max-w-7xl mx-auto text-center relative z-10">
-          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-200 text-xs font-semibold mb-6">
-            <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i> The Pan-American Corporate Alternative to Northwest
-          </div>
-          <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight max-w-4xl mx-auto leading-tight sm:leading-none mb-6">
-            Form Your Company With Complete <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-300 via-sky-200 to-indigo-200">Address Privacy</span> Across All 50 States.
-          </h1>
-          <p class="text-lg sm:text-xl text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed">
-            Never put your home address on public state records. We provide official statutory Registered Agent service, commercial business address, digital mailroom, and Day-1 compliance backing.
-          </p>
+  <!-- Mobile Top Header -->
+  <div class="mobile-topbar">
+    <a href="./index.html" class="brand" style="padding:0;">
+      <span class="brand-mark">NCR</span>
+      <span class="brand-text">
+        <strong>National Corporate Registry</strong>
+        <span>Client Portal</span>
+      </span>
+    </a>
+    <button type="button" class="btn btn-ghost btn-sm" id="mobileMenuBtn" aria-label="Open menu">Menu</button>
+  </div>
 
-          <!-- QUICK SELECTOR WIDGET -->
-          <div class="max-w-3xl mx-auto bg-white rounded-2xl p-4 sm:p-6 shadow-2xl text-slate-900 border border-slate-100 flex flex-col sm:flex-row gap-4 items-center">
-            <div class="flex-1 text-left w-full">
-              <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Select Entity Type</label>
-              <select id="quick-entity" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5 font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500">
-                <option value="LLC">Limited Liability Company (LLC)</option>
-                <option value="CORP">C-Corporation / S-Corporation</option>
-                <option value="NONPROFIT">Non-Profit Corporation</option>
-              </select>
-            </div>
+  <div class="portal-shell">
+    <!-- Left Sidebar Rail -->
+    <aside class="sidebar" id="sidebar" aria-label="Portal navigation">
+      <a href="./index.html" class="brand">
+        <span class="brand-mark">NCR</span>
+        <span class="brand-text">
+          <strong>National Corporate Registry</strong>
+          <span>Client Portal</span>
+        </span>
+      </a>
 
-            <div class="flex-1 text-left w-full">
-              <label class="block text-xs font-bold text-slate-500 uppercase mb-1">State of Formation</label>
-              <select id="quick-state" onchange="updateHeroPricing()" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5 font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500">
-                <option value="TX">Texas ($300 State Fee)</option>
-                <option value="WY">Wyoming ($102 State Fee)</option>
-                <option value="DE">Delaware ($110 State Fee)</option>
-                <option value="FL">Florida ($125 State Fee)</option>
-                <option value="NV">Nevada ($425 State Fee)</option>
-              </select>
-            </div>
+      <div>
+        <div class="nav-section-label">Workspace</div>
+        <nav class="nav-list" role="tablist" aria-label="Portal views">
+          <button type="button" class="nav-btn active" role="tab" aria-selected="true" data-tab="entities">
+            <span class="nav-btn-left">
+              <span class="nav-icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M14 8h3"/><path d="M14 12h3"/><path d="M14 16h3"/></svg>
+              </span>
+              <span>My Entities</span>
+            </span>
+            <span class="nav-count" id="navEntityCount">4</span>
+          </button>
 
-            <div class="w-full sm:w-auto">
-              <button onclick="startWizardFromHero()" class="w-full sm:w-auto px-8 py-3.5 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl shadow-lg hover:shadow-xl transition flex items-center justify-center gap-2 whitespace-nowrap">
-                <span>Start Now</span>
-                <i data-lucide="chevron-right" class="w-5 h-5"></i>
-              </button>
-            </div>
-          </div>
+          <button type="button" class="nav-btn" role="tab" aria-selected="false" data-tab="documents">
+            <span class="nav-btn-left">
+              <span class="nav-icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              </span>
+              <span>Document Vault</span>
+            </span>
+            <span class="nav-count" id="navDocCount">5</span>
+          </button>
 
-          <div class="mt-8 flex flex-wrap justify-center items-center gap-8 text-xs text-slate-400">
-            <span class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i> Free 365 Days Address Privacy</span>
-            <span class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i> Guaranteed Same-Day SOS Dispatch</span>
-            <span class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i> D-13 Attorney Supervision</span>
-          </div>
-        </div>
+          <button type="button" class="nav-btn" role="tab" aria-selected="false" data-tab="calendar">
+            <span class="nav-btn-left">
+              <span class="nav-icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              </span>
+              <span>Compliance Calendar</span>
+            </span>
+            <span class="nav-count warn" id="navDueCount">2 Due</span>
+          </button>
+
+          <button type="button" class="nav-btn" role="tab" aria-selected="false" data-tab="billing">
+            <span class="nav-btn-left">
+              <span class="nav-icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+              </span>
+              <span>Billing &amp; Plans</span>
+            </span>
+          </button>
+        </nav>
       </div>
 
-      <!-- 3 PILLARS OF PRIVACY & AUTHORITY -->
-      <div class="py-20 px-4 max-w-7xl mx-auto">
-        <div class="text-center max-w-3xl mx-auto mb-16">
-          <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight sm:text-4xl mb-4">
-            The Gold Standard in Domestic Entity Protection
-          </h2>
-          <p class="text-slate-600 text-lg">
-            Traditional corporate formation mills sell your phone number to spammers and put your home bedroom address on permanent state databases. We take the opposite approach.
-          </p>
+      <div class="sidebar-footer">
+        <div class="account-card">
+          <div class="acct-label" id="sidebarAcctLabel">Portal Access</div>
+          <div class="acct-email" id="sidebarAcctEmail">Demo Preview Mode</div>
+          <button type="button" class="btn btn-secondary btn-sm" id="sidebarSignInBtn" style="width:100%;">Sign In with Email</button>
         </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <!-- CARD 1 -->
-          <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
-            <div class="w-12 h-12 bg-blue-50 text-brand-600 rounded-xl flex items-center justify-center mb-6">
-              <i data-lucide="map-pin-off" class="w-6 h-6"></i>
-            </div>
-            <h3 class="text-xl font-bold text-slate-900 mb-3">Permanent Address Shield</h3>
-            <p class="text-slate-600 text-sm leading-relaxed mb-4">
-              We list our commercial office address on all public Articles of Organization, Organizer declarations, and annual filings. Your personal residence remains 100% private.
-            </p>
-            <span class="text-xs font-bold text-brand-600 uppercase tracking-wider">Zero Home Exposure &rarr;</span>
-          </div>
-
-          <!-- CARD 2 -->
-          <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
-            <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center mb-6">
-              <i data-lucide="mail-check" class="w-6 h-6"></i>
-            </div>
-            <h3 class="text-xl font-bold text-slate-900 mb-3">Live Digital Mailroom</h3>
-            <p class="text-slate-600 text-sm leading-relaxed mb-4">
-              Every legal notice, tax notification, and court summons is opened, scanned with high-resolution OCR, and uploaded to your secure client vault within minutes of arrival.
-            </p>
-            <span class="text-xs font-bold text-emerald-600 uppercase tracking-wider">Instant SMS & Email Alerts &rarr;</span>
-          </div>
-
-          <!-- CARD 3 -->
-          <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
-            <div class="w-12 h-12 bg-indigo-50 text-indigo-600 rounded-xl flex items-center justify-center mb-6">
-              <i data-lucide="scale" class="w-6 h-6"></i>
-            </div>
-            <h3 class="text-xl font-bold text-slate-900 mb-3">Licensed Counsel Backing</h3>
-            <p class="text-slate-600 text-sm leading-relaxed mb-4">
-              Supervised under Texas Bar Rule 5.3 by Antochi Law PLLC (Managing Attorney Kanesia Mitchell, Esq.). Total ethical legitimacy and attorney-client privilege boundaries.
-            </p>
-            <span class="text-xs font-bold text-indigo-600 uppercase tracking-wider">UPL Immune Legal Moat &rarr;</span>
-          </div>
+        <div class="sidebar-links">
+          <a href="./order.html?plan=ra">+ Add Registered Agent State</a>
+          <a href="./order.html?plan=llc">+ Form a New LLC</a>
+          <a href="mailto:ops@nationalcorporateregistry.com">Email Support</a>
         </div>
       </div>
-    </section>
+    </aside>
 
-    <!-- VIEW 2: FORMATION WIZARD -->
-    <section id="view-wizard" class="hidden py-12 px-4 max-w-4xl mx-auto">
-      <div class="mb-8">
-        <button onclick="switchView('landing')" class="text-xs font-semibold text-slate-500 hover:text-brand-600 flex items-center gap-1 mb-4">
-          <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Overview
-        </button>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">National Formation & Registered Agent Intake</h2>
-        <p class="text-slate-500 text-sm mt-1">Complete your formation details. Our autonomous dispatch engine files directly with the Secretary of State.</p>
-      </div>
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <main class="content-wrap">
+        <!-- Demo Preview / Sign-In Banner -->
+        <div class="preview-banner" id="previewBanner">
+          <div class="preview-banner-text">
+            <span class="preview-pill" id="previewPill">Demo Preview</span>
+            <span id="previewBannerMsg">Demo Preview — Sign in with your portal email to load your live entities.</span>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="bannerSignInBtn">Sign In with Magic Link</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="bannerSignOutBtn" style="display:none;">Sign Out</button>
+          </div>
+        </div>
 
-      <!-- PROGRESS STEPS -->
-      <div class="flex items-center justify-between border-b border-slate-200 pb-4 mb-8 text-xs font-semibold">
-        <div id="step-nav-1" class="flex items-center gap-2 text-brand-600 font-bold">
-          <span class="w-6 h-6 rounded-full bg-brand-600 text-white flex items-center justify-center">1</span>
-          <span>Entity & State</span>
-        </div>
-        <div class="h-0.5 w-8 bg-slate-200"></div>
-        <div id="step-nav-2" class="flex items-center gap-2 text-slate-400">
-          <span class="w-6 h-6 rounded-full bg-slate-100 flex items-center justify-center">2</span>
-          <span>Privacy & Address</span>
-        </div>
-        <div class="h-0.5 w-8 bg-slate-200"></div>
-        <div id="step-nav-3" class="flex items-center gap-2 text-slate-400">
-          <span class="w-6 h-6 rounded-full bg-slate-100 flex items-center justify-center">3</span>
-          <span>1-Click Startup Stack</span>
-        </div>
-        <div class="h-0.5 w-8 bg-slate-200"></div>
-        <div id="step-nav-4" class="flex items-center gap-2 text-slate-400">
-          <span class="w-6 h-6 rounded-full bg-slate-100 flex items-center justify-center">4</span>
-          <span>Review & Dispatch</span>
-        </div>
-      </div>
-
-      <!-- STEP 1 CONTAINER -->
-      <div id="wizard-step-1" class="space-y-6">
-        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-          <h3 class="text-lg font-bold text-slate-900 mb-4">1. Proposed Company Name</h3>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div class="sm:col-span-2">
-              <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Legal Business Name</label>
-              <input id="input-entity-name" type="text" placeholder="e.g. Apex Strategic Logistics" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 font-medium focus:ring-2 focus:ring-brand-500 outline-none">
-            </div>
+        <!-- VIEW 1: MY ENTITIES -->
+        <section class="tab-panel active" id="panel-entities" role="tabpanel" aria-label="My Entities">
+          <div class="view-header">
             <div>
-              <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Corporate Suffix</label>
-              <select id="input-suffix" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 font-medium focus:ring-2 focus:ring-brand-500 outline-none">
-                <option value="LLC">LLC</option>
-                <option value="L.L.C.">L.L.C.</option>
-                <option value="Limited Liability Company">Limited Liability Company</option>
+              <h1>My Entities</h1>
+              <p>Track all of your registered companies, active states, and standing in one simple view.</p>
+            </div>
+            <div class="header-actions">
+              <a href="./order.html?plan=ra" class="btn btn-secondary">Add Another State</a>
+              <a href="./order.html?plan=llc" class="btn btn-primary">Form New LLC</a>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="card kpi-card">
+              <div class="kpi-label">Active Companies</div>
+              <div class="kpi-value">4</div>
+              <div class="kpi-sub">All covered with Registered Agent service</div>
+            </div>
+            <div class="card kpi-card">
+              <div class="kpi-label">States Covered</div>
+              <div class="kpi-value">4</div>
+              <div class="kpi-sub">Delaware, Texas, Wyoming, Florida</div>
+            </div>
+            <div class="card kpi-card">
+              <div class="kpi-label">Upcoming Deadlines</div>
+              <div class="kpi-value">2 Due Soon</div>
+              <div class="kpi-sub">Next filing due within 30 days</div>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <div class="filter-group">
+              <input type="search" id="entitySearch" class="input search-input" placeholder="Search by company name or type..." aria-label="Search entities" />
+              <select id="entityStateFilter" class="select" aria-label="Filter by state">
+                <option value="all">All States</option>
+                <option value="Delaware">Delaware</option>
+                <option value="Florida">Florida</option>
+                <option value="Texas">Texas</option>
+                <option value="Wyoming">Wyoming</option>
               </select>
             </div>
           </div>
-        </div>
 
-        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-          <h3 class="text-lg font-bold text-slate-900 mb-4">2. Jurisdiction & Filing Speed</h3>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="table-card">
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Company Name</th>
+                    <th>State</th>
+                    <th>Entity Type</th>
+                    <th>Standing</th>
+                    <th>Next Renewal</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="entitiesTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: DOCUMENT VAULT -->
+        <section class="tab-panel" id="panel-documents" role="tabpanel" aria-label="Document Vault">
+          <div class="view-header">
             <div>
-              <label class="block text-xs font-bold text-slate-500 uppercase mb-1">State</label>
-              <select id="wizard-state" onchange="calcTotal()" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 font-medium focus:ring-2 focus:ring-brand-500 outline-none">
-                <option value="TX" data-fee="300">Texas — $300 Secretary of State Fee</option>
-                <option value="WY" data-fee="102">Wyoming — $102 Secretary of State Fee</option>
-                <option value="DE" data-fee="110">Delaware — $110 Division of Corporations</option>
-                <option value="FL" data-fee="125">Florida — $125 Division of Corporations</option>
-              </select>
+              <h1>Document Vault</h1>
+              <p>Official state notices, formation records, and same-day Service of Process scans.</p>
             </div>
+            <div class="header-actions">
+              <a href="mailto:ops@nationalcorporateregistry.com?subject=Document%20Request" class="btn btn-secondary">Request a Copy</a>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <div class="chip-row" id="docCategoryChips" role="group" aria-label="Document category filter">
+              <button type="button" class="chip active" data-cat="All">All</button>
+              <button type="button" class="chip" data-cat="State Notices">State Notices</button>
+              <button type="button" class="chip" data-cat="Formation Docs">Formation Docs</button>
+              <button type="button" class="chip" data-cat="Annual Reports">Annual Reports</button>
+            </div>
+            <input type="search" id="docSearch" class="input search-input" placeholder="Search documents or company..." aria-label="Search documents" />
+          </div>
+
+          <div class="table-card">
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Document</th>
+                    <th>Category</th>
+                    <th>Company &amp; State</th>
+                    <th>Date Received</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="docsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: COMPLIANCE CALENDAR -->
+        <section class="tab-panel" id="panel-calendar" role="tabpanel" aria-label="Compliance Calendar">
+          <div class="view-header">
             <div>
-              <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Dispatch Speed</label>
-              <select id="input-speed" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 font-medium focus:ring-2 focus:ring-brand-500 outline-none">
-                <option value="STANDARD">Standard Electronic Dispatch (Included)</option>
-                <option value="RUSH">Same-Day VIP Priority Rush (+$50)</option>
-              </select>
+              <h1>Compliance Calendar</h1>
+              <p>Upcoming annual reports and state renewals so your businesses stay active and in good standing.</p>
             </div>
-          </div>
-        </div>
-
-        <div class="flex justify-end">
-          <button onclick="goToWizardStep(2)" class="px-6 py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-lg transition flex items-center gap-2">
-            <span>Next: Address Privacy</span>
-            <i data-lucide="arrow-right" class="w-4 h-4"></i>
-          </button>
-        </div>
-      </div>
-
-      <!-- STEP 2 CONTAINER -->
-      <div id="wizard-step-2" class="hidden space-y-6">
-        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-          <h3 class="text-lg font-bold text-slate-900 mb-2">Registered Agent & Address Privacy Selection</h3>
-          <p class="text-sm text-slate-500 mb-6">Choose how your company address will appear on public state databases.</p>
-
-          <div class="space-y-4">
-            <label class="block p-4 border-2 border-brand-600 rounded-xl bg-brand-50/50 cursor-pointer">
-              <div class="flex items-start justify-between">
-                <div class="flex items-start gap-3">
-                  <input type="radio" name="privacy-choice" value="PRIVACY_SHIELD" checked class="mt-1 text-brand-600">
-                  <div>
-                    <span class="font-bold text-brand-900 block">Use National Corporate Registry Address (Recommended)</span>
-                    <span class="text-xs text-slate-600 block mt-1">We serve as your official Statutory Registered Agent. Our commercial Austin / Red Oak address appears on public records. Includes Digital Mailroom scanning.</span>
-                  </div>
-                </div>
-                <span class="font-bold text-brand-700 text-sm">$125 / year</span>
-              </div>
-            </label>
-
-            <label class="block p-4 border border-slate-200 rounded-xl hover:bg-slate-50 cursor-pointer">
-              <div class="flex items-start justify-between">
-                <div class="flex items-start gap-3">
-                  <input type="radio" name="privacy-choice" value="OWN_ADDRESS" class="mt-1 text-brand-600">
-                  <div>
-                    <span class="font-bold text-slate-900 block">Act as My Own Registered Agent</span>
-                    <span class="text-xs text-slate-500 block mt-1">Your home or office address will be permanently published on the Secretary of State searchable database.</span>
-                  </div>
-                </div>
-                <span class="font-bold text-slate-500 text-sm">$0</span>
-              </div>
-            </label>
-          </div>
-        </div>
-
-        <div class="flex justify-between">
-          <button onclick="goToWizardStep(1)" class="px-5 py-2 border border-slate-300 font-semibold text-slate-700 rounded-lg hover:bg-slate-50 transition">Back</button>
-          <button onclick="goToWizardStep(3)" class="px-6 py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-lg transition flex items-center gap-2">
-            <span>Next: Business Identity Stack</span>
-            <i data-lucide="arrow-right" class="w-4 h-4"></i>
-          </button>
-        </div>
-      </div>
-
-      <!-- STEP 3 CONTAINER -->
-      <div id="wizard-step-3" class="hidden space-y-6">
-        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-          <div class="flex items-center gap-2 mb-2">
-            <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-xs font-bold uppercase">1-Click Startup Stack</span>
-            <h3 class="text-lg font-bold text-slate-900">Professional Business Identity</h3>
-          </div>
-          <p class="text-sm text-slate-500 mb-6">Equip your new company with custom web domain, professional email, and virtual phone on Day 1.</p>
-
-          <div class="space-y-4">
-            <label class="flex items-start gap-4 p-4 border border-slate-200 rounded-xl hover:bg-slate-50 cursor-pointer">
-              <input type="checkbox" id="add-domain" checked onchange="calcTotal()" class="mt-1 w-4 h-4 text-brand-600 rounded">
-              <div class="flex-1">
-                <div class="flex justify-between items-center">
-                  <span class="font-bold text-slate-900">Custom Domain & DNS (Cloudflare API)</span>
-                  <span class="text-xs font-bold text-slate-700">$20 / year</span>
-                </div>
-                <p class="text-xs text-slate-500 mt-1">Automatic .com registration with SSL certificate and privacy lock.</p>
-              </div>
-            </label>
-
-            <label class="flex items-start gap-4 p-4 border border-slate-200 rounded-xl hover:bg-slate-50 cursor-pointer">
-              <input type="checkbox" id="add-mail" checked onchange="calcTotal()" class="mt-1 w-4 h-4 text-brand-600 rounded">
-              <div class="flex-1">
-                <div class="flex justify-between items-center">
-                  <span class="font-bold text-slate-900">Professional Business Webmail (cPanel / 5 Mailboxes)</span>
-                  <span class="text-xs font-bold text-slate-700">$9 / month</span>
-                </div>
-                <p class="text-xs text-slate-500 mt-1">hello@yourcompany.com with IMAP/SMTP and webmail access.</p>
-              </div>
-            </label>
-
-            <label class="flex items-start gap-4 p-4 border border-slate-200 rounded-xl hover:bg-slate-50 cursor-pointer">
-              <input type="checkbox" id="add-phone" checked onchange="calcTotal()" class="mt-1 w-4 h-4 text-brand-600 rounded">
-              <div class="flex-1">
-                <div class="flex justify-between items-center">
-                  <span class="font-bold text-slate-900">Virtual Dedicated Business Phone (Twilio VoIP)</span>
-                  <span class="text-xs font-bold text-slate-700">$9 / month</span>
-                </div>
-                <p class="text-xs text-slate-500 mt-1">Local area code phone number with call & SMS forwarding to your cell.</p>
-              </div>
-            </label>
-          </div>
-        </div>
-
-        <div class="flex justify-between">
-          <button onclick="goToWizardStep(2)" class="px-5 py-2 border border-slate-300 font-semibold text-slate-700 rounded-lg hover:bg-slate-50 transition">Back</button>
-          <button onclick="goToWizardStep(4)" class="px-6 py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-lg transition flex items-center gap-2">
-            <span>Review Order</span>
-            <i data-lucide="arrow-right" class="w-4 h-4"></i>
-          </button>
-        </div>
-      </div>
-
-      <!-- STEP 4 CONTAINER -->
-      <div id="wizard-step-4" class="hidden space-y-6">
-        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-          <h3 class="text-lg font-bold text-slate-900 mb-4">Order Summary & Dispatch Review</h3>
-          
-          <div class="border-b border-slate-200 pb-4 mb-4 space-y-2 text-sm">
-            <div class="flex justify-between">
-              <span class="text-slate-600">Entity Formation Service:</span>
-              <span class="font-semibold text-slate-900" id="summary-name">Apex Strategic Logistics LLC (Texas)</span>
-            </div>
-            <div class="flex justify-between">
-              <span class="text-slate-600">Secretary of State Statutory Fee:</span>
-              <span class="font-mono font-semibold text-slate-900" id="summary-state-fee">$300.00</span>
-            </div>
-            <div class="flex justify-between">
-              <span class="text-slate-600">Statutory Registered Agent (1 Year):</span>
-              <span class="font-mono font-semibold text-slate-900" id="summary-ra-fee">$125.00</span>
-            </div>
-            <div class="flex justify-between" id="row-identity-addons">
-              <span class="text-slate-600">Startup Stack (Domain + Mail + VoIP):</span>
-              <span class="font-mono font-semibold text-slate-900" id="summary-identity-fee">$38.00</span>
+            <div class="header-actions">
+              <a href="./order.html?plan=ra" class="btn btn-primary">Request Filing</a>
             </div>
           </div>
 
-          <div class="flex justify-between items-center text-lg font-extrabold text-brand-900 pt-2">
-            <span>Total Due Today:</span>
-            <span class="text-2xl text-emerald-600 font-mono" id="summary-total">$463.00</span>
+          <div class="toolbar">
+            <div class="chip-row" id="calStatusChips" role="group" aria-label="Compliance status filter">
+              <button type="button" class="chip active" data-status="All">All Deadlines</button>
+              <button type="button" class="chip" data-status="Due Soon">Due Soon</button>
+              <button type="button" class="chip" data-status="Good Standing">Good Standing</button>
+            </div>
           </div>
-        </div>
 
-        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
-          <h4 class="font-bold text-sm text-slate-900 uppercase tracking-wide">Organizer Contact Information</h4>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="table-card">
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Company</th>
+                    <th>State</th>
+                    <th>Filing Type</th>
+                    <th>Due Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="calendarTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: BILLING & PLANS -->
+        <section class="tab-panel" id="panel-billing" role="tabpanel" aria-label="Billing and Plans">
+          <div class="view-header">
             <div>
-              <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Your Full Legal Name</label>
-              <input id="input-customer-name" type="text" placeholder="Johnathan Doe" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-brand-500 outline-none">
+              <h1>Billing &amp; Plans</h1>
+              <p>Review your active Registered Agent coverage, add new states, or form a new company.</p>
             </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Email Address</label>
-              <input id="input-customer-email" type="email" placeholder="john@example.com" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-brand-500 outline-none">
+            <div class="header-actions">
+              <a href="./order.html?plan=ra" class="btn btn-secondary">Add Another State</a>
+              <a href="./order.html?plan=llc" class="btn btn-primary">Form New LLC</a>
             </div>
           </div>
-        </div>
 
-        <div class="flex justify-between items-center">
-          <button onclick="goToWizardStep(3)" class="px-5 py-2 border border-slate-300 font-semibold text-slate-700 rounded-lg hover:bg-slate-50 transition">Back</button>
-          <button onclick="submitOrderToDispatch()" class="px-8 py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-xl shadow-lg hover:shadow-xl transition flex items-center gap-2">
-            <i data-lucide="lock" class="w-4 h-4"></i>
-            <span>Pay & Disptach Formation</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- VIEW 3: UNIFIED CLIENT OPERATIONS PORTAL -->
-    <section id="view-portal" class="hidden py-10 px-4 max-w-7xl mx-auto">
-      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
-        <div>
-          <span class="text-xs font-bold text-brand-600 tracking-wider uppercase">Unified Client Operations</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Client Entity Dashboard</h2>
-        </div>
-        <div class="flex items-center gap-3">
-          <select class="bg-white border border-slate-200 text-sm font-semibold rounded-lg px-3 py-2 shadow-sm text-slate-800">
-            <option>Lone Star Logistics LLC (TX #0803450153)</option>
-            <option>Apex Dynamics Inc (WY #2026-00129)</option>
-          </select>
-          <button onclick="toggleBensonDrawer()" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold rounded-lg shadow-sm flex items-center gap-2">
-            <i data-lucide="bot" class="w-4 h-4"></i> Benson Copilot
-          </button>
-        </div>
-      </div>
-
-      <!-- TABS -->
-      <div class="flex border-b border-slate-200 mb-8 space-x-8 text-sm font-bold text-slate-500">
-        <button class="text-brand-600 border-b-2 border-brand-600 pb-3 flex items-center gap-2">
-          <i data-lucide="shield-alert" class="w-4 h-4"></i> 5-Point Health Checklist
-        </button>
-        <button class="hover:text-slate-800 pb-3 flex items-center gap-2">
-          <i data-lucide="inbox" class="w-4 h-4"></i> Digital Mailroom (3 New)
-        </button>
-        <button class="hover:text-slate-800 pb-3 flex items-center gap-2">
-          <i data-lucide="globe" class="w-4 h-4"></i> Web, DNS & Phone
-        </button>
-        <button class="hover:text-slate-800 pb-3 flex items-center gap-2">
-          <i data-lucide="monitor" class="w-4 h-4"></i> Cloud Workspaces (WebDaaS)
-        </button>
-      </div>
-
-      <!-- 5-POINT HEALTH CHECKLIST -->
-      <div class="grid grid-cols-1 md:grid-cols-5 gap-4 mb-10">
-        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-bold text-slate-400">ITEM 1</span>
-            <i data-lucide="check-circle" class="w-5 h-5 text-emerald-500"></i>
-          </div>
-          <h4 class="font-bold text-slate-900 text-sm mb-1">Articles Filed</h4>
-          <span class="text-xs text-slate-500 block">Filed on 11/12/2026</span>
-          <span class="mt-3 inline-block text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">Active & Good Standing</span>
-        </div>
-
-        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-bold text-slate-400">ITEM 2</span>
-            <i data-lucide="check-circle" class="w-5 h-5 text-emerald-500"></i>
-          </div>
-          <h4 class="font-bold text-slate-900 text-sm mb-1">Federal EIN</h4>
-          <span class="text-xs text-slate-500 block">EIN: 84-3211201</span>
-          <span class="mt-3 inline-block text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">Issued by IRS</span>
-        </div>
-
-        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-bold text-slate-400">ITEM 3</span>
-            <i data-lucide="check-circle" class="w-5 h-5 text-emerald-500"></i>
-          </div>
-          <h4 class="font-bold text-slate-900 text-sm mb-1">Operating Agreement</h4>
-          <span class="text-xs text-slate-500 block">Drafted by Antochi Law</span>
-          <span class="mt-3 inline-block text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">Executed</span>
-        </div>
-
-        <div class="bg-white p-5 rounded-xl border border-amber-200 shadow-sm bg-amber-50/30">
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-bold text-amber-700">ITEM 4</span>
-            <i data-lucide="alert-circle" class="w-5 h-5 text-amber-600"></i>
-          </div>
-          <h4 class="font-bold text-slate-900 text-sm mb-1">BOI FinCEN Report</h4>
-          <span class="text-xs text-slate-500 block">Due in 68 Days</span>
-          <span class="mt-3 inline-block text-xs font-bold text-amber-700 bg-amber-100 px-2 py-0.5 rounded">Action Required</span>
-        </div>
-
-        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-bold text-slate-400">ITEM 5</span>
-            <i data-lucide="clock" class="w-5 h-5 text-blue-500"></i>
-          </div>
-          <h4 class="font-bold text-slate-900 text-sm mb-1">Texas Franchise Tax</h4>
-          <span class="text-xs text-slate-500 block">Due May 15, 2027</span>
-          <span class="mt-3 inline-block text-xs font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded">Scheduled Radar</span>
-        </div>
-      </div>
-
-      <!-- DIGITAL MAILROOM PREVIEW -->
-      <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden mb-10">
-        <div class="px-6 py-4 border-b border-slate-200 flex justify-between items-center bg-slate-50">
-          <div class="flex items-center gap-3">
-            <i data-lucide="mail" class="w-5 h-5 text-brand-600"></i>
-            <h3 class="font-bold text-slate-900">Recent Statutory Mail Received & Scanned</h3>
-          </div>
-          <span class="text-xs font-semibold text-slate-500">3 pieces scanned this week</span>
-        </div>
-        <div class="divide-y divide-slate-100 text-sm">
-          <div class="p-4 flex items-center justify-between hover:bg-slate-50 transition">
-            <div class="flex items-center gap-4">
-              <div class="w-10 h-10 rounded-lg bg-blue-100 text-brand-700 flex items-center justify-center font-bold">
-                TX
+          <div class="billing-grid">
+            <div class="card plan-highlight">
+              <div class="plan-top">
+                <div>
+                  <span class="badge badge-good" style="margin-bottom:8px;"><span class="badge-dot"></span>Active Coverage</span>
+                  <h2 style="font-size:20px; letter-spacing:-0.02em;">50-State Registered Agent Plan</h2>
+                  <p style="font-size:13.5px; color:var(--muted); margin-top:4px;">Physical registered office, same-day digital notice delivery, and annual deadline alerts.</p>
+                </div>
+                <div class="plan-price">$99 <span>/ year per state</span></div>
               </div>
+              <div class="plan-meta">
+                <div class="plan-meta-item">
+                  <div class="lbl">Active States</div>
+                  <div class="val">4 States (DE, TX, WY, FL)</div>
+                </div>
+                <div class="plan-meta-item">
+                  <div class="lbl">Renewal Schedule</div>
+                  <div class="val">Annual · No Surprise Hikes</div>
+                </div>
+                <div class="plan-meta-item">
+                  <div class="lbl">Billing Contact</div>
+                  <div class="val">billing@nationalcorporateregistry.com</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card action-stack">
               <div>
-                <span class="font-bold text-slate-900 block">Texas Secretary of State — Filing Receipt & Certified Articles</span>
-                <span class="text-xs text-slate-500">Scanned 14 mins ago &middot; 4 Pages &middot; OCR Indexed</span>
+                <h3 style="font-size:16px; margin-bottom:6px;">Expand Your Coverage</h3>
+                <p style="font-size:13.5px; color:var(--muted); margin-bottom:14px;">Need a Registered Agent in a new state or launching a new LLC? Start online in minutes.</p>
+                <div style="display:flex; flex-direction:column; gap:10px;">
+                  <a href="./order.html?plan=ra" class="btn btn-primary" style="width:100%;">Add Another State ($99/yr)</a>
+                  <a href="./order.html?plan=llc" class="btn btn-secondary" style="width:100%;">Form New LLC ($149 + state fee)</a>
+                </div>
+              </div>
+              <div class="support-box">
+                <strong>Need a custom invoice or multi-entity rate?</strong>
+                Email <a href="mailto:billing@nationalcorporateregistry.com">billing@nationalcorporateregistry.com</a> or call <strong>(945) 347-6943</strong>.
               </div>
             </div>
-            <button class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded text-xs flex items-center gap-1.5">
-              <i data-lucide="download" class="w-3.5 h-3.5"></i> Download PDF
-            </button>
           </div>
 
-          <div class="p-4 flex items-center justify-between hover:bg-slate-50 transition">
-            <div class="flex items-center gap-4">
-              <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">
-                IRS
-              </div>
-              <div>
-                <span class="font-bold text-slate-900 block">Department of the Treasury — CP-575 EIN Confirmation Letter</span>
-                <span class="text-xs text-slate-500">Scanned yesterday &middot; 2 Pages &middot; Official Notice</span>
-              </div>
+          <div class="table-card">
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Invoice</th>
+                    <th>Description</th>
+                    <th>Date</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>INV-2026-1042</strong></td>
+                    <td>Registered Agent Renewal — Delaware &amp; Wyoming (2 States)</td>
+                    <td>Oct 12, 2026</td>
+                    <td><strong>$198.00</strong></td>
+                    <td><span class="badge badge-good"><span class="badge-dot"></span>Paid</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>INV-2026-0918</strong></td>
+                    <td>Registered Agent Coverage — Texas &amp; Florida (2 States)</td>
+                    <td>Aug 04, 2026</td>
+                    <td><strong>$198.00</strong></td>
+                    <td><span class="badge badge-good"><span class="badge-dot"></span>Paid</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>INV-2026-0705</strong></td>
+                    <td>LLC Formation + 1-Year Registered Agent — Summit Ridge Ventures LLC</td>
+                    <td>May 19, 2026</td>
+                    <td><strong>$239.00</strong></td>
+                    <td><span class="badge badge-good"><span class="badge-dot"></span>Paid</span></td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
-            <button class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded text-xs flex items-center gap-1.5">
-              <i data-lucide="download" class="w-3.5 h-3.5"></i> Download PDF
-            </button>
           </div>
-        </div>
-      </div>
-    </section>
+        </section>
+      </main>
 
-  </main>
-
-  <!-- BENSON AI COPILOT SLIDING DRAWER -->
-  <div id="benson-drawer" class="fixed inset-y-0 right-0 w-96 bg-white shadow-2xl border-l border-slate-200 transform translate-x-full transition-transform duration-300 ease-in-out z-50 flex flex-col">
-    <div class="p-4 border-b border-slate-200 bg-brand-900 text-white flex justify-between items-center">
-      <div class="flex items-center gap-2">
-        <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+      <!-- Footer -->
+      <footer class="portal-footer">
         <div>
-          <h3 class="font-bold text-sm">Benson AI Copilot</h3>
-          <span class="text-xs text-blue-200">OmniBrain-Powered Business Counsel</span>
+          <strong>National Corporate Registry</strong> · A service of Apex Compliance &amp; Data Services LLC. We provide corporate filing and Registered Agent services and do not provide legal advice.
+        </div>
+        <div>
+          <a href="mailto:ops@nationalcorporateregistry.com" style="text-decoration:underline;">ops@nationalcorporateregistry.com</a> · (945) 347-6943
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Magic-Link Sign-In Modal -->
+  <div class="modal-backdrop" id="signInModal" role="dialog" aria-modal="true" aria-labelledby="signInTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="signInTitle">Sign In to Your Client Portal</h2>
+        <button type="button" class="icon-close" id="closeSignInBtn" aria-label="Close sign in dialog">✕</button>
+      </div>
+      <form id="signInForm">
+        <div class="modal-body">
+          <p>Enter the email address you used for your National Corporate Registry order. We will send a one-click sign-in link to your inbox—no password needed.</p>
+          <div class="form-field">
+            <label for="portalEmailInput">Portal Email Address</label>
+            <input type="email" id="portalEmailInput" class="input" placeholder="you@company.com" required />
+          </div>
+          <div class="modal-alert" id="signInConfirmBox" role="status"></div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-ghost" id="cancelSignInBtn">Close</button>
+          <button type="submit" class="btn btn-primary" id="submitSignInBtn">Send Magic Link</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Instant Document Preview Modal -->
+  <div class="modal-backdrop" id="docModal" role="dialog" aria-modal="true" aria-labelledby="docModalTitle">
+    <div class="modal-card wide">
+      <div class="modal-head">
+        <h2 id="docModalTitle">Document Preview</h2>
+        <button type="button" class="icon-close" id="closeDocModalBtn" aria-label="Close document preview">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="doc-preview-sheet">
+          <div class="doc-preview-meta">
+            <div><span>Company</span><strong id="docPreviewEntity">—</strong></div>
+            <div><span>State</span><strong id="docPreviewState">—</strong></div>
+            <div><span>Category</span><strong id="docPreviewCategory">—</strong></div>
+            <div><span>Date Received</span><strong id="docPreviewDate">—</strong></div>
+          </div>
+          <div>
+            <strong style="display:block; margin-bottom:6px; font-size:14px;" id="docPreviewHeading">—</strong>
+            <p id="docPreviewSummary" style="color:var(--text); font-size:13.5px; line-height:1.6;">—</p>
+          </div>
+          <div style="font-size:12.5px; color:var(--muted); padding-top:8px; border-top:1px solid var(--border);">
+            Delivered same-day to your secure online vault. Sign in with your portal email to download full PDF scans for your live entities.
+          </div>
         </div>
       </div>
-      <button onclick="toggleBensonDrawer()" class="text-slate-300 hover:text-white">
-        <i data-lucide="x" class="w-5 h-5"></i>
-      </button>
-    </div>
-
-    <div class="flex-1 p-4 overflow-y-auto space-y-4 text-sm" id="benson-messages">
-      <div class="bg-blue-50 text-blue-900 p-3 rounded-xl border border-blue-100 text-xs">
-        👋 Hello! I am <strong>Benson</strong>, your autonomous corporate copilot. I am actively monitoring your Texas entity status, BOI deadlines, and incoming statutory mail. What can I draft or explain for you today?
-      </div>
-    </div>
-
-    <div class="p-3 border-t border-slate-200 bg-slate-50">
-      <div class="flex gap-2">
-        <input id="benson-input" type="text" placeholder="Ask Benson anything..." class="flex-1 text-xs bg-white border border-slate-300 rounded-lg px-3 py-2 outline-none focus:ring-2 focus:ring-brand-500">
-        <button onclick="sendBensonMessage()" class="px-3 py-2 bg-brand-600 text-white rounded-lg text-xs font-bold hover:bg-brand-700">
-          Send
-        </button>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-ghost" id="closeDocModalFootBtn">Close</button>
+        <button type="button" class="btn btn-primary" id="docModalSignInBtn">Sign In for Live PDF</button>
       </div>
     </div>
   </div>
 
-  <!-- FOOTER -->
-  <footer class="bg-slate-900 text-slate-400 text-xs py-10 px-4 border-t border-slate-800">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
-      <div>
-        <span class="text-white font-bold block mb-1">National Corporate Registry &middot; Antochi Trusted Agent Network</span>
-        <span>Corporate Headquarters: 104 E. Ovilla RD #279, Red Oak, TX 75154 &middot; Austin Legal Annex: 5900 Balcones Dr, Austin, TX 78731</span>
-      </div>
-      <div class="flex gap-6 text-slate-300">
-        <a href="#" class="hover:text-white">Terms of Representation</a>
-        <a href="#" class="hover:text-white">Privacy Policy</a>
-        <a href="#" class="hover:text-white">Attorney Supervision Disclosures</a>
-      </div>
+  <!-- Floating Bottom-Right Ask AI Sidecar Drawer -->
+  <button class="ask-ai-fab" id="askAiBtn" type="button" aria-label="Ask AI Assistant">✨ Ask AI</button>
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="askAiDrawer" aria-label="Ask AI Sidecar">
+    <div class="drawer-head">
+      <strong>✨ Ask Portal Assistant</strong>
+      <button type="button" class="icon-close" id="closeDrawerBtn" aria-label="Close assistant">✕</button>
     </div>
-  </footer>
+    <div class="drawer-body">
+      <div class="ai-reply" id="aiReplyBox">
+        Hi! I can help you navigate your Client Portal, check how document delivery works, or help you add a state or request a filing. Pick a quick question below or type your own.
+      </div>
+      <div class="faq-label">Common Portal Questions</div>
+      <button type="button" class="faq-chip" data-ans="Click 'Sign In with Magic Link' at the top of the portal and enter the email address from your order. We will send a one-click link to your inbox to load your live entities and PDFs.">How do I load my live entities?</button>
+      <button type="button" class="faq-chip" data-ans="Official state notices and Service of Process scans are uploaded to your Document Vault the same business day we receive them, and we email you an instant alert.">How fast are official notices uploaded?</button>
+      <button type="button" class="faq-chip" data-ans="Open the Compliance Calendar tab and click 'Request Filing' next to any upcoming deadline, or visit our order page to have our team handle your annual report.">How do I file an upcoming annual report?</button>
+      <button type="button" class="faq-chip" data-ans="Go to Billing & Plans and click 'Add Another State' ($99/year per state) or 'Form New LLC' ($149 + state fee).">How do I add another state or form an LLC?</button>
+      <button type="button" class="faq-chip" data-ans="Email ops@nationalcorporateregistry.com for entity or document help, billing@nationalcorporateregistry.com for invoices, or call us at (945) 347-6943.">How do I contact support or billing?</button>
+    </div>
+    <form class="drawer-foot" id="aiAskForm">
+      <input type="text" id="aiQuestionInput" class="input" placeholder="Ask a quick question..." aria-label="Ask a question" />
+      <button type="submit" class="btn btn-primary btn-sm">Ask</button>
+    </form>
+  </aside>
 
   <script>
-    lucide.createIcons();
+    (function () {
+      const STORAGE_KEY = 'ncr_portal_email';
 
-    function switchView(viewName) {
-      document.getElementById('view-landing').classList.add('hidden');
-      document.getElementById('view-wizard').classList.add('hidden');
-      document.getElementById('view-portal').classList.add('hidden');
-
-      if (viewName === 'landing') {
-        document.getElementById('view-landing').classList.remove('hidden');
-      } else if (viewName === 'wizard') {
-        document.getElementById('view-wizard').classList.remove('hidden');
-        goToWizardStep(1);
-      } else if (viewName === 'portal') {
-        document.getElementById('view-portal').classList.remove('hidden');
-      }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function startWizardFromHero() {
-      const state = document.getElementById('quick-state').value;
-      document.getElementById('wizard-state').value = state;
-      switchView('wizard');
-    }
-
-    function goToWizardStep(stepNum) {
-      for (let i = 1; i <= 4; i++) {
-        const stepEl = document.getElementById('wizard-step-' + i);
-        if (stepEl) stepEl.classList.add('hidden');
-      }
-      document.getElementById('wizard-step-' + stepNum).classList.remove('hidden');
-      calcTotal();
-    }
-
-    function calcTotal() {
-      const stateSelect = document.getElementById('wizard-state');
-      const selectedOption = stateSelect.options[stateSelect.selectedIndex];
-      const stateFee = parseFloat(selectedOption.getAttribute('data-fee') || '300');
-      const entityName = document.getElementById('input-entity-name').value || 'Proposed Enterprise';
-      const suffix = document.getElementById('input-suffix').value;
-
-      let identityFee = 0;
-      if (document.getElementById('add-domain').checked) identityFee += 20;
-      if (document.getElementById('add-mail').checked) identityFee += 9;
-      if (document.getElementById('add-phone').checked) identityFee += 9;
-
-      const raFee = 125.00;
-      const total = stateFee + raFee + identityFee;
-
-      document.getElementById('summary-name').innerText = `${entityName} ${suffix} (${selectedOption.text.split('—')[0].trim()})`;
-      document.getElementById('summary-state-fee').innerText = `$${stateFee.toFixed(2)}`;
-      document.getElementById('summary-ra-fee').innerText = `$${raFee.toFixed(2)}`;
-      document.getElementById('summary-identity-fee').innerText = `$${identityFee.toFixed(2)}`;
-      document.getElementById('summary-total').innerText = `$${total.toFixed(2)}`;
-    }
-
-    async function submitOrderToDispatch() {
-      const customerName = document.getElementById('input-customer-name').value || 'Valued Founder';
-      const customerEmail = document.getElementById('input-customer-email').value || 'founder@example.com';
-      const entityName = document.getElementById('input-entity-name').value || 'Apex Modern Enterprise';
-      const state = document.getElementById('wizard-state').value;
-
-      const payload = {
-        product_id: "tx_llc_formation",
-        customer_name: customerName,
-        customer_email: customerEmail,
-        inputs: {
-          entity_legal_name: entityName,
-          state: state,
-          registered_agent_name: "Antochi Trusted Agent & Corporate Services",
-          registered_office_address: "104 E. Ovilla RD #279, Red Oak, TX 75154",
-          add_identity_stack: document.getElementById('add-domain').checked
+      const SAMPLE_ENTITIES = [
+        {
+          id: 'ent-1',
+          name: 'Summit Ridge Ventures LLC',
+          state: 'Delaware',
+          type: 'Limited Liability Company',
+          standing: 'Good Standing',
+          renewal: 'Jun 01, 2027'
+        },
+        {
+          id: 'ent-2',
+          name: 'Bluebonnet Logistics Group LLC',
+          state: 'Texas',
+          type: 'Limited Liability Company',
+          standing: 'Due Soon',
+          renewal: 'Dec 18, 2026'
+        },
+        {
+          id: 'ent-3',
+          name: 'Harborview Digital Holdings LLC',
+          state: 'Wyoming',
+          type: 'Limited Liability Company',
+          standing: 'Good Standing',
+          renewal: 'May 01, 2027'
+        },
+        {
+          id: 'ent-4',
+          name: 'Sunrise Hospitality Partners LLC',
+          state: 'Florida',
+          type: 'Limited Liability Company',
+          standing: 'Due Soon',
+          renewal: 'Dec 28, 2026'
         }
-      };
+      ];
 
-      try {
-        const response = await fetch('http://127.0.0.1:8005/api/v1/dispatch/order', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
+      const SAMPLE_DOCS = [
+        {
+          id: 'doc-1',
+          title: 'Service of Process — Civil Notice Scan',
+          category: 'State Notices',
+          entity: 'Bluebonnet Logistics Group LLC',
+          state: 'Texas',
+          date: 'Nov 29, 2026',
+          summary: 'Official legal notice received at your Texas registered office and scanned the same business day. Please review with your attorney promptly to meet response deadlines.'
+        },
+        {
+          id: 'doc-2',
+          title: 'Annual Report Reminder Notice',
+          category: 'State Notices',
+          entity: 'Sunrise Hospitality Partners LLC',
+          state: 'Florida',
+          date: 'Nov 24, 2026',
+          summary: 'State reminder that your upcoming annual report is due soon. Filing on time keeps your business active and avoids late fees.'
+        },
+        {
+          id: 'doc-3',
+          title: 'Certificate of Formation — Filed Copy',
+          category: 'Formation Docs',
+          entity: 'Summit Ridge Ventures LLC',
+          state: 'Delaware',
+          date: 'May 19, 2026',
+          summary: 'State-stamped formation record confirming Summit Ridge Ventures LLC is officially registered in Delaware.'
+        },
+        {
+          id: 'doc-4',
+          title: 'Articles of Organization — Approved',
+          category: 'Formation Docs',
+          entity: 'Harborview Digital Holdings LLC',
+          state: 'Wyoming',
+          date: 'Apr 10, 2026',
+          summary: 'Approved Wyoming Articles of Organization and official Registered Agent appointment confirmation.'
+        },
+        {
+          id: 'doc-5',
+          title: 'Annual Report Filing Receipt',
+          category: 'Annual Reports',
+          entity: 'Summit Ridge Ventures LLC',
+          state: 'Delaware',
+          date: 'Mar 02, 2026',
+          summary: 'Official confirmation that your annual report and state fee were received and accepted in good standing.'
+        }
+      ];
+
+      const SAMPLE_CALENDAR = [
+        {
+          entity: 'Bluebonnet Logistics Group LLC',
+          state: 'Texas',
+          filing: 'Annual Public Information & Franchise Filing',
+          dueDate: 'Dec 18, 2026',
+          status: 'Due Soon'
+        },
+        {
+          entity: 'Sunrise Hospitality Partners LLC',
+          state: 'Florida',
+          filing: 'Florida Annual Report',
+          dueDate: 'Dec 28, 2026',
+          status: 'Due Soon'
+        },
+        {
+          entity: 'Harborview Digital Holdings LLC',
+          state: 'Wyoming',
+          filing: 'Wyoming Annual Report & License Tax',
+          dueDate: 'May 01, 2027',
+          status: 'Good Standing'
+        },
+        {
+          entity: 'Summit Ridge Ventures LLC',
+          state: 'Delaware',
+          filing: 'Delaware Annual Franchise Tax',
+          dueDate: 'Jun 01, 2027',
+          status: 'Good Standing'
+        }
+      ];
+
+      // Tab Navigation
+      const navButtons = document.querySelectorAll('.nav-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+      const sidebar = document.getElementById('sidebar');
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+
+      function switchTab(tabName) {
+        navButtons.forEach((btn) => {
+          const isMatch = btn.getAttribute('data-tab') === tabName;
+          btn.classList.toggle('active', isMatch);
+          btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+        });
+        tabPanels.forEach((panel) => {
+          panel.classList.toggle('active', panel.id === 'panel-' + tabName);
+        });
+        sidebar.classList.remove('mobile-open');
+      }
+
+      navButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          switchTab(btn.getAttribute('data-tab'));
+        });
+      });
+
+      mobileMenuBtn.addEventListener('click', () => {
+        sidebar.classList.toggle('mobile-open');
+      });
+
+      // Helper for safe text
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function statusBadge(status) {
+        if (status === 'Due Soon') {
+          return '<span class="badge badge-warn"><span class="badge-dot"></span>Due Soon</span>';
+        }
+        return '<span class="badge badge-good"><span class="badge-dot"></span>Good Standing</span>';
+      }
+
+      // Render Entities
+      const entitySearch = document.getElementById('entitySearch');
+      const entityStateFilter = document.getElementById('entityStateFilter');
+      const entitiesTableBody = document.getElementById('entitiesTableBody');
+
+      function renderEntities() {
+        const q = entitySearch.value.trim().toLowerCase();
+        const st = entityStateFilter.value;
+        const rows = SAMPLE_ENTITIES.filter((e) => {
+          const matchState = st === 'all' || e.state === st;
+          const matchQuery = !q || e.name.toLowerCase().includes(q) || e.type.toLowerCase().includes(q) || e.state.toLowerCase().includes(q);
+          return matchState && matchQuery;
         });
 
-        const data = await response.json();
-        alert(`Order Received! Order ID: ${data.order_id || 'ORD-9821'}\\n\\nFormation dispatched to Secretary of State. Redirecting to your unified client dashboard...`);
-        switchView('portal');
-      } catch (err) {
-        // Simulation fallback if local backend is offline during browser demo
-        alert(`Order Dispatched via Autonomous Pipeline!\\n\\nEntity: ${entityName} (${state})\\nRegistered Agent: Antochi Trusted Agent\\n\\nRedirecting to your unified client dashboard...`);
-        switchView('portal');
+        if (rows.length === 0) {
+          entitiesTableBody.innerHTML = '<tr><td colspan="6" class="empty-state">No entities match your search. Try clearing your filter.</td></tr>';
+          return;
+        }
+
+        entitiesTableBody.innerHTML = rows.map((e) => (
+          '<tr>' +
+            '<td><span class="entity-name">' + escapeHtml(e.name) + '</span><span class="entity-sub">Registered Agent Active</span></td>' +
+            '<td>' + escapeHtml(e.state) + '</td>' +
+            '<td>' + escapeHtml(e.type) + '</td>' +
+            '<td>' + statusBadge(e.standing) + '</td>' +
+            '<td>' + escapeHtml(e.renewal) + '</td>' +
+            '<td><button type="button" class="btn btn-ghost btn-sm view-entity-docs" data-entity="' + escapeHtml(e.name) + '">View Docs</button></td>' +
+          '</tr>'
+        )).join('');
+
+        entitiesTableBody.querySelectorAll('.view-entity-docs').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            docSearch.value = btn.getAttribute('data-entity');
+            activeDocCat = 'All';
+            updateDocChips();
+            renderDocs();
+            switchTab('documents');
+          });
+        });
       }
-    }
 
-    function toggleBensonDrawer() {
-      const drawer = document.getElementById('benson-drawer');
-      drawer.classList.toggle('translate-x-full');
-    }
+      entitySearch.addEventListener('input', renderEntities);
+      entityStateFilter.addEventListener('change', renderEntities);
 
-    function sendBensonMessage() {
-      const input = document.getElementById('benson-input');
-      const val = input.value.trim();
-      if (!val) return;
+      // Render Documents
+      let activeDocCat = 'All';
+      const docSearch = document.getElementById('docSearch');
+      const docsTableBody = document.getElementById('docsTableBody');
+      const docCategoryChips = document.querySelectorAll('#docCategoryChips .chip');
 
-      const msgContainer = document.getElementById('benson-messages');
-      const userBubble = document.createElement('div');
-      userBubble.className = "bg-slate-100 text-slate-800 p-2.5 rounded-lg text-xs self-end ml-6";
-      userBubble.innerText = val;
-      msgContainer.appendChild(userBubble);
-      input.value = "";
+      function updateDocChips() {
+        docCategoryChips.forEach((chip) => {
+          chip.classList.toggle('active', chip.getAttribute('data-cat') === activeDocCat);
+        });
+      }
 
-      setTimeout(() => {
-        const botBubble = document.createElement('div');
-        botBubble.className = "bg-blue-50 text-brand-900 p-2.5 rounded-lg text-xs border border-blue-100";
-        botBubble.innerHTML = `<strong>Benson:</strong> I checked our Texas SOS filing radar for that. Your entity Articles of Organization are certified. Under D-13 compliance, your BOI initial filing must be attested personally by you before Day 90. Would you like me to prepare the pre-filled FinCEN draft?`;
-        msgContainer.appendChild(botBubble);
-        msgContainer.scrollTop = msgContainer.scrollHeight;
-      }, 600);
-    }
+      docCategoryChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          activeDocCat = chip.getAttribute('data-cat');
+          updateDocChips();
+          renderDocs();
+        });
+      });
+
+      function renderDocs() {
+        const q = docSearch.value.trim().toLowerCase();
+        const rows = SAMPLE_DOCS.filter((d) => {
+          const matchCat = activeDocCat === 'All' || d.category === activeDocCat;
+          const matchQuery = !q || d.title.toLowerCase().includes(q) || d.entity.toLowerCase().includes(q) || d.state.toLowerCase().includes(q);
+          return matchCat && matchQuery;
+        });
+
+        if (rows.length === 0) {
+          docsTableBody.innerHTML = '<tr><td colspan="5" class="empty-state">No documents match your filter.</td></tr>';
+          return;
+        }
+
+        docsTableBody.innerHTML = rows.map((d) => (
+          '<tr>' +
+            '<td><span class="entity-name">' + escapeHtml(d.title) + '</span></td>' +
+            '<td><span class="badge badge-neutral">' + escapeHtml(d.category) + '</span></td>' +
+            '<td><span class="entity-name">' + escapeHtml(d.entity) + '</span><span class="entity-sub">' + escapeHtml(d.state) + '</span></td>' +
+            '<td>' + escapeHtml(d.date) + '</td>' +
+            '<td><button type="button" class="btn btn-secondary btn-sm preview-doc-btn" data-doc-id="' + escapeHtml(d.id) + '">Preview</button></td>' +
+          '</tr>'
+        )).join('');
+
+        docsTableBody.querySelectorAll('.preview-doc-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const doc = SAMPLE_DOCS.find((item) => item.id === btn.getAttribute('data-doc-id'));
+            if (doc) openDocModal(doc);
+          });
+        });
+      }
+
+      docSearch.addEventListener('input', renderDocs);
+
+      // Document Preview Modal
+      const docModal = document.getElementById('docModal');
+      const closeDocModalBtn = document.getElementById('closeDocModalBtn');
+      const closeDocModalFootBtn = document.getElementById('closeDocModalFootBtn');
+      const docModalSignInBtn = document.getElementById('docModalSignInBtn');
+
+      function openDocModal(doc) {
+        document.getElementById('docModalTitle').textContent = doc.title;
+        document.getElementById('docPreviewEntity').textContent = doc.entity;
+        document.getElementById('docPreviewState').textContent = doc.state;
+        document.getElementById('docPreviewCategory').textContent = doc.category;
+        document.getElementById('docPreviewDate').textContent = doc.date;
+        document.getElementById('docPreviewHeading').textContent = doc.title;
+        document.getElementById('docPreviewSummary').textContent = doc.summary;
+        docModal.classList.add('open');
+      }
+
+      function closeDocModal() {
+        docModal.classList.remove('open');
+      }
+
+      closeDocModalBtn.addEventListener('click', closeDocModal);
+      closeDocModalFootBtn.addEventListener('click', closeDocModal);
+      docModal.addEventListener('click', (e) => {
+        if (e.target === docModal) closeDocModal();
+      });
+      docModalSignInBtn.addEventListener('click', () => {
+        closeDocModal();
+        openSignInModal();
+      });
+
+      // Render Compliance Calendar
+      let activeCalStatus = 'All';
+      const calendarTableBody = document.getElementById('calendarTableBody');
+      const calStatusChips = document.querySelectorAll('#calStatusChips .chip');
+
+      calStatusChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          activeCalStatus = chip.getAttribute('data-status');
+          calStatusChips.forEach((c) => c.classList.toggle('active', c === chip));
+          renderCalendar();
+        });
+      });
+
+      function renderCalendar() {
+        const rows = SAMPLE_CALENDAR.filter((c) => activeCalStatus === 'All' || c.status === activeCalStatus);
+        if (rows.length === 0) {
+          calendarTableBody.innerHTML = '<tr><td colspan="6" class="empty-state">No deadlines in this category.</td></tr>';
+          return;
+        }
+        calendarTableBody.innerHTML = rows.map((c) => (
+          '<tr>' +
+            '<td><span class="entity-name">' + escapeHtml(c.entity) + '</span></td>' +
+            '<td>' + escapeHtml(c.state) + '</td>' +
+            '<td>' + escapeHtml(c.filing) + '</td>' +
+            '<td><strong>' + escapeHtml(c.dueDate) + '</strong></td>' +
+            '<td>' + statusBadge(c.status) + '</td>' +
+            '<td><a href="./order.html?plan=ra" class="btn btn-primary btn-sm">Request Filing</a></td>' +
+          '</tr>'
+        )).join('');
+      }
+
+      // Magic-Link Sign-In Modal & State
+      const signInModal = document.getElementById('signInModal');
+      const signInForm = document.getElementById('signInForm');
+      const portalEmailInput = document.getElementById('portalEmailInput');
+      const signInConfirmBox = document.getElementById('signInConfirmBox');
+      const bannerSignInBtn = document.getElementById('bannerSignInBtn');
+      const bannerSignOutBtn = document.getElementById('bannerSignOutBtn');
+      const sidebarSignInBtn = document.getElementById('sidebarSignInBtn');
+      const closeSignInBtn = document.getElementById('closeSignInBtn');
+      const cancelSignInBtn = document.getElementById('cancelSignInBtn');
+      const previewPill = document.getElementById('previewPill');
+      const previewBannerMsg = document.getElementById('previewBannerMsg');
+      const sidebarAcctLabel = document.getElementById('sidebarAcctLabel');
+      const sidebarAcctEmail = document.getElementById('sidebarAcctEmail');
+
+      function syncAuthUI() {
+        let savedEmail = '';
+        try {
+          savedEmail = localStorage.getItem(STORAGE_KEY) || '';
+        } catch (err) {
+          savedEmail = '';
+        }
+        if (savedEmail) {
+          previewPill.textContent = 'Magic Link Sent';
+          previewBannerMsg.textContent = 'Signed in preview for ' + savedEmail + ' — Check your inbox for your secure link to load live entity records.';
+          bannerSignInBtn.textContent = 'Resend Link';
+          bannerSignOutBtn.style.display = 'inline-flex';
+          sidebarAcctLabel.textContent = 'Portal Email';
+          sidebarAcctEmail.textContent = savedEmail;
+          sidebarSignInBtn.textContent = 'Change Email';
+        } else {
+          previewPill.textContent = 'Demo Preview';
+          previewBannerMsg.textContent = 'Demo Preview — Sign in with your portal email to load your live entities.';
+          bannerSignInBtn.textContent = 'Sign In with Magic Link';
+          bannerSignOutBtn.style.display = 'none';
+          sidebarAcctLabel.textContent = 'Portal Access';
+          sidebarAcctEmail.textContent = 'Demo Preview Mode';
+          sidebarSignInBtn.textContent = 'Sign In with Email';
+        }
+      }
+
+      function openSignInModal() {
+        signInConfirmBox.classList.remove('show');
+        signInConfirmBox.textContent = '';
+        try {
+          portalEmailInput.value = localStorage.getItem(STORAGE_KEY) || '';
+        } catch (err) {
+          portalEmailInput.value = '';
+        }
+        signInModal.classList.add('open');
+        portalEmailInput.focus();
+      }
+
+      function closeSignInModal() {
+        signInModal.classList.remove('open');
+      }
+
+      bannerSignInBtn.addEventListener('click', openSignInModal);
+      sidebarSignInBtn.addEventListener('click', openSignInModal);
+      closeSignInBtn.addEventListener('click', closeSignInModal);
+      cancelSignInBtn.addEventListener('click', closeSignInModal);
+      signInModal.addEventListener('click', (e) => {
+        if (e.target === signInModal) closeSignInModal();
+      });
+
+      bannerSignOutBtn.addEventListener('click', () => {
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (err) {
+          // ignore storage errors
+        }
+        syncAuthUI();
+      });
+
+      signInForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = portalEmailInput.value.trim();
+        if (!email) return;
+        try {
+          localStorage.setItem(STORAGE_KEY, email);
+        } catch (err) {
+          // ignore storage errors
+        }
+        signInConfirmBox.textContent = 'We sent a magic sign-in link to ' + email + '. Check your inbox and click the link to open your live entity records.';
+        signInConfirmBox.classList.add('show');
+        syncAuthUI();
+      });
+
+      // Ask AI Sidecar Drawer
+      const askAiBtn = document.getElementById('askAiBtn');
+      const askAiDrawer = document.getElementById('askAiDrawer');
+      const drawerBackdrop = document.getElementById('drawerBackdrop');
+      const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+      const aiReplyBox = document.getElementById('aiReplyBox');
+      const aiAskForm = document.getElementById('aiAskForm');
+      const aiQuestionInput = document.getElementById('aiQuestionInput');
+
+      function toggleDrawer(open) {
+        askAiDrawer.classList.toggle('open', open);
+        drawerBackdrop.classList.toggle('open', open);
+      }
+
+      askAiBtn.addEventListener('click', () => toggleDrawer(true));
+      closeDrawerBtn.addEventListener('click', () => toggleDrawer(false));
+      drawerBackdrop.addEventListener('click', () => toggleDrawer(false));
+
+      document.querySelectorAll('.faq-chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          aiReplyBox.textContent = btn.getAttribute('data-ans');
+        });
+      });
+
+      aiAskForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = aiQuestionInput.value.trim().toLowerCase();
+        if (!text) return;
+        if (text.includes('sign') || text.includes('login') || text.includes('magic') || text.includes('live')) {
+          aiReplyBox.textContent = 'Click "Sign In with Magic Link" at the top of the portal and enter your order email. We will send a one-click link to load your live entities.';
+        } else if (text.includes('doc') || text.includes('notice') || text.includes('scan') || text.includes('process')) {
+          aiReplyBox.textContent = 'Official state notices and Service of Process scans are uploaded to your Document Vault the same business day we receive them.';
+        } else if (text.includes('price') || text.includes('cost') || text.includes('bill') || text.includes('state') || text.includes('llc')) {
+          aiReplyBox.textContent = 'Registered Agent service is $99/year per state, and LLC Formation + 1 Year of Registered Agent coverage is $149 plus state fees. You can add coverage under Billing & Plans.';
+        } else if (text.includes('report') || text.includes('deadline') || text.includes('due') || text.includes('filing')) {
+          aiReplyBox.textContent = 'Open the Compliance Calendar tab to see your upcoming deadlines and click "Request Filing" to have our team handle your annual report.';
+        } else {
+          aiReplyBox.textContent = 'Great question! For account-specific help, email ops@nationalcorporateregistry.com or call (945) 347-6943 and our team will assist you right away.';
+        }
+        aiQuestionInput.value = '';
+      });
+
+      // Close modals/drawer on Escape
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeSignInModal();
+          closeDocModal();
+          toggleDrawer(false);
+          sidebar.classList.remove('mobile-open');
+        }
+      });
+
+      // Initial render
+      renderEntities();
+      renderDocs();
+      renderCalendar();
+      syncAuthUI();
+    })();
   </script>
 </body>
 </html>
