@@ -519,6 +519,19 @@
               </button>
             </div>
 
+            <div style="margin-top:16px;background:#f5fffc;border:1px solid #00644c44;border-radius:14px;padding:16px 18px;">
+              <label for="addBusinessPhone" style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;cursor:pointer;margin:0;">
+                <span style="display:flex;align-items:flex-start;gap:10px;">
+                  <input type="checkbox" id="addBusinessPhone" name="addBusinessPhone" style="margin-top:3px;width:18px;height:18px;accent-color:#00644c;flex-shrink:0;" />
+                  <span>
+                    <strong style="display:block;font-size:14px;color:#0f172a;">Optional Add-On: Dedicated Business Phone Line &amp; AI Receptionist</strong>
+                    <span style="display:block;font-size:12.5px;color:#475569;margin-top:2px;line-height:1.45;">Keep your personal cell private on business filings. Includes a dedicated local number, 24/7 smart call answering, voicemail transcripts, and business texting—activation steps sent right after checkout.</span>
+                  </span>
+                </span>
+                <span style="font-weight:700;font-size:14px;color:#00644c;white-space:nowrap;">+$29/mo</span>
+              </label>
+            </div>
+
             <div style="margin-top:18px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:14px 16px;">
               <label for="smsOptInStep1" style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-weight:400;font-size:13px;line-height:1.5;color:#334155;margin:0;">
                 <input type="checkbox" id="smsOptInStep1" name="smsOptInStep1" style="margin-top:3px;width:16px;height:16px;flex-shrink:0;" />
@@ -674,7 +687,7 @@
         <span>We provide corporate filing and Registered Agent services and do not provide legal advice.</span>
       </div>
       <div>
-        &copy; 2026 Apex Compliance &amp; Data Services LLC. · ops@nationalcorporateregistry.com · (945) 347-6943
+        &copy; 2026 Apex Compliance &amp; Data Services LLC. · support@nationalcorporateregistry.com · (512) 764-6633 · <a href="/privacy.html" style="color:inherit;">Privacy</a> · <a href="/terms.html" style="color:inherit;">Terms</a>
       </div>
     </div>
   </footer>
@@ -695,7 +708,8 @@
       <button type="button" class="faq-chip" data-ans="Most states require an LLC name to include 'LLC', 'L.L.C.', or 'Limited Liability Company' and avoid restricted words like 'Bank' or 'Insurance' without special approval.">What makes a valid LLC name?</button>
       <button type="button" class="faq-chip" data-ans="Yes! Your progress is saved automatically in your browser. If you close this page and come back later, your selections will still be here.">Can I save my progress and come back later?</button>
       <button type="button" class="faq-chip" data-ans="For 10 or more entities across one or multiple states, choose Multi-Entity Portfolio. Our team will send custom volume pricing and handle bulk onboarding for you.">How does Multi-Entity Portfolio pricing work?</button>
-      <button type="button" class="faq-chip" data-ans="Email ops@nationalcorporateregistry.com or call (945) 347-6943 and our team will walk you through your order.">How do I reach a real person?</button>
+      <button type="button" class="faq-chip" data-ans="Adding our optional Dedicated Business Phone Line ($29/mo) gives your new company its own local phone number, 24/7 smart call answering, voicemail transcripts, and business texting on your existing phone—keeping your personal number off public records.">How does the Dedicated Business Phone add-on work?</button>
+      <button type="button" class="faq-chip" data-ans="Email support@nationalcorporateregistry.com or call (512) 764-6633 and our team will walk you through your order.">How do I reach a real person?</button>
     </div>
   </aside>
 
@@ -922,6 +936,10 @@
       }
       rows.push({ k: 'Contact Email', v: orderState.email.trim() || '—' });
       rows.push({ k: 'Contact Phone', v: orderState.phone.trim() || '—' });
+      const phoneAddonEl = document.getElementById('addBusinessPhone');
+      if (phoneAddonEl && phoneAddonEl.checked) {
+        rows.push({ k: 'Business Phone Add-On', v: 'Dedicated Business Phone & AI Receptionist (+$29/mo)' });
+      }
       rows.push({ k: 'Service Fee', v: plan.priceLabel });
       if (plan.includesStateFee) {
         rows.push({ k: `${st.name} State Filing Fee`, v: `$${st.fee}` });
