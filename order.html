@@ -525,11 +525,66 @@
                   <input type="checkbox" id="addBusinessPhone" name="addBusinessPhone" style="margin-top:3px;width:18px;height:18px;accent-color:#00644c;flex-shrink:0;" />
                   <span>
                     <strong style="display:block;font-size:14px;color:#0f172a;">Optional Add-On: Dedicated Business Phone Line &amp; AI Receptionist</strong>
-                    <span style="display:block;font-size:12.5px;color:#475569;margin-top:2px;line-height:1.45;">Keep your personal cell private on business filings. Includes a dedicated local number, 24/7 smart call answering, voicemail transcripts, and business texting—activation steps sent right after checkout.</span>
+                    <span style="display:block;font-size:12.5px;color:#475569;margin-top:2px;line-height:1.45;">Available as a native <strong>Business eSIM (Recommended)</strong> or a <strong>Virtual Business Number</strong>. Keep your personal cell private with 24/7 smart call answering, voicemail transcripts, and business texting.</span>
                   </span>
                 </span>
                 <span style="font-weight:700;font-size:14px;color:#00644c;white-space:nowrap;">+$29/mo</span>
               </label>
+
+              <div id="phoneAddonConfig" style="display:none;margin-top:14px;padding-top:14px;border-top:1px solid #00644c26;">
+                <div style="font-size:12.5px;font-weight:700;color:#0f172a;margin-bottom:8px;">Choose Your Line Type</div>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;">
+                  <label style="display:flex;align-items:flex-start;gap:8px;background:#ffffff;border:1.5px solid #00644c;border-radius:10px;padding:10px 12px;cursor:pointer;margin:0;">
+                    <input type="radio" name="phoneLineType" value="esim" checked style="margin-top:2px;accent-color:#00644c;" />
+                    <span>
+                      <strong style="display:block;font-size:13px;color:#0f172a;">Business eSIM <span style="background:#00644c;color:#fff;font-size:10px;padding:1px 6px;border-radius:999px;margin-left:4px;">Recommended</span></strong>
+                      <span style="display:block;font-size:11.5px;color:#475569;margin-top:2px;">Native 2nd line in your regular iPhone or Android dialer—no extra app needed.</span>
+                    </span>
+                  </label>
+                  <label style="display:flex;align-items:flex-start;gap:8px;background:#ffffff;border:1px solid #cbd5e1;border-radius:10px;padding:10px 12px;cursor:pointer;margin:0;">
+                    <input type="radio" name="phoneLineType" value="virtual" style="margin-top:2px;accent-color:#00644c;" />
+                    <span>
+                      <strong style="display:block;font-size:13px;color:#0f172a;">Virtual Business Number</strong>
+                      <span style="display:block;font-size:11.5px;color:#475569;margin-top:2px;">Works on any phone, tablet, or computer via app—no eSIM required.</span>
+                    </span>
+                  </label>
+                </div>
+
+                <div id="esimCheckerBox" style="margin-top:12px;background:#ffffff;border:1px solid #e2e8f0;border-radius:10px;padding:12px 14px;">
+                  <label for="esimDeviceModel" style="display:block;font-size:12.5px;font-weight:600;color:#0f172a;margin-bottom:6px;">Check If Your Phone Supports eSIM</label>
+                  <input type="text" id="esimDeviceModel" list="esimCommonModels" placeholder="Type your phone model (e.g., iPhone 15, Galaxy S24, Pixel 8)" style="width:100%;padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;" />
+                  <datalist id="esimCommonModels">
+                    <option value="iPhone 16 / 16 Pro"></option>
+                    <option value="iPhone 15 / 15 Pro"></option>
+                    <option value="iPhone 14 / 14 Pro"></option>
+                    <option value="iPhone 13 / 13 Pro"></option>
+                    <option value="iPhone 12 / 12 Pro"></option>
+                    <option value="iPhone 11 / XS / XR / SE (2020+)"></option>
+                    <option value="Samsung Galaxy S25 / S24 / S23"></option>
+                    <option value="Samsung Galaxy S22 / S21 / S20"></option>
+                    <option value="Samsung Galaxy Z Flip / Z Fold"></option>
+                    <option value="Google Pixel 10 / 9 / 8 / 7 / 6"></option>
+                    <option value="Google Pixel 5 / 4"></option>
+                    <option value="Motorola Razr / Edge (2022+)"></option>
+                    <option value="OnePlus 13 / 12 / 11"></option>
+                    <option value="iPhone 8 / iPhone X (No eSIM)"></option>
+                    <option value="Samsung Galaxy S10 / S9 (No eSIM)"></option>
+                  </datalist>
+                  <div style="font-size:11.5px;color:#64748b;margin-top:6px;">
+                    Quick check on your phone: dial <strong>*#06#</strong> — if an <strong>EID</strong> number appears, your phone supports eSIM.
+                  </div>
+                  <div id="esimCheckStatus" style="display:none;margin-top:8px;padding:9px 12px;border-radius:8px;font-size:12.5px;line-height:1.45;"></div>
+                  <div id="esimOverrideWrap" style="display:none;margin-top:8px;padding:8px 10px;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;">
+                    <label for="esimOverrideCheck" style="display:flex;align-items:flex-start;gap:8px;font-size:12px;color:#92400e;cursor:pointer;margin:0;line-height:1.45;">
+                      <input type="checkbox" id="esimOverrideCheck" style="margin-top:2px;width:15px;height:15px;flex-shrink:0;" />
+                      <span><strong>Override &amp; continue with Business eSIM anyway:</strong> I confirm my device is unlocked and eSIM-ready (or I will install this eSIM on another eSIM-capable phone).</span>
+                    </label>
+                    <button type="button" id="switchToVirtualBtn" style="margin-top:6px;background:none;border:none;color:#00644c;font-size:12px;font-weight:600;text-decoration:underline;cursor:pointer;padding:0;">Or switch to Virtual Business Number instead →</button>
+                  </div>
+                </div>
+
+                <div id="step1PhoneError" role="alert" style="display:none;margin-top:10px;padding:9px 12px;border-radius:8px;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;font-size:12.5px;"></div>
+              </div>
             </div>
 
             <div style="margin-top:18px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:14px 16px;">
@@ -938,7 +993,13 @@
       rows.push({ k: 'Contact Phone', v: orderState.phone.trim() || '—' });
       const phoneAddonEl = document.getElementById('addBusinessPhone');
       if (phoneAddonEl && phoneAddonEl.checked) {
-        rows.push({ k: 'Business Phone Add-On', v: 'Dedicated Business Phone & AI Receptionist (+$29/mo)' });
+        const lineType = (document.querySelector('input[name="phoneLineType"]:checked') || {}).value || 'esim';
+        const devModel = (document.getElementById('esimDeviceModel')?.value || '').trim();
+        const overridden = Boolean(document.getElementById('esimOverrideCheck')?.checked);
+        const desc = lineType === 'virtual'
+          ? 'Virtual Business Number (App-Based) (+$29/mo)'
+          : `Business eSIM (${devModel || 'Device Verified'}${overridden ? ' · Override Confirmed' : ''}) (+$29/mo)`;
+        rows.push({ k: 'Business Phone Add-On', v: desc });
       }
       rows.push({ k: 'Service Fee', v: plan.priceLabel });
       if (plan.includesStateFee) {
@@ -1148,14 +1209,105 @@
       });
     });
 
+    // Business Phone eSIM Compatibility Checker & Validation Gate
+    const addBusinessPhoneEl = document.getElementById('addBusinessPhone');
+    const phoneAddonConfigEl = document.getElementById('phoneAddonConfig');
+    const esimCheckerBoxEl = document.getElementById('esimCheckerBox');
+    const esimDeviceModelEl = document.getElementById('esimDeviceModel');
+    const esimCheckStatusEl = document.getElementById('esimCheckStatus');
+    const esimOverrideWrapEl = document.getElementById('esimOverrideWrap');
+    const esimOverrideCheckEl = document.getElementById('esimOverrideCheck');
+    const step1PhoneErrorEl = document.getElementById('step1PhoneError');
+    let esimCompatible = false;
+
+    const ESIM_COMPATIBLE_RE = /(iphone\s*(xs|xr|se|1[1-9]|2\d)|galaxy\s*(s2\d|z\s*(flip|fold)|note\s*20|a5[4-9])|pixel\s*([4-9]|1\d)|razr|motorola\s*edge|oneplus\s*1[1-9]|ipad\s*(pro|air|mini))/i;
+    const ESIM_INCOMPATIBLE_RE = /(iphone\s*([4-8]|x\b)|galaxy\s*(s[6-9]|s10|a0\d|a1\d|a2\d)|pixel\s*[1-3]\b|no esim)/i;
+
+    function evaluateEsimCompatibility() {
+      const val = (esimDeviceModelEl.value || '').trim();
+      step1PhoneErrorEl.style.display = 'none';
+      if (!val) {
+        esimCompatible = false;
+        esimCheckStatusEl.style.display = 'none';
+        esimOverrideWrapEl.style.display = 'none';
+        return;
+      }
+      if (ESIM_INCOMPATIBLE_RE.test(val)) {
+        esimCompatible = false;
+        esimCheckStatusEl.style.display = 'block';
+        esimCheckStatusEl.style.background = '#fef2f2';
+        esimCheckStatusEl.style.border = '1px solid #fecaca';
+        esimCheckStatusEl.style.color = '#991b1b';
+        esimCheckStatusEl.innerHTML = `<strong>Not eSIM-compatible:</strong> "${val}" does not typically support eSIM. Switch to a Virtual Business Number below, or check the override box if you plan to install it on a different eSIM-capable device.`;
+        esimOverrideWrapEl.style.display = 'block';
+      } else if (ESIM_COMPATIBLE_RE.test(val)) {
+        esimCompatible = true;
+        esimCheckStatusEl.style.display = 'block';
+        esimCheckStatusEl.style.background = '#ecfdf5';
+        esimCheckStatusEl.style.border = '1px solid #a7f3d0';
+        esimCheckStatusEl.style.color = '#065f46';
+        esimCheckStatusEl.innerHTML = `<strong>✓ eSIM Supported:</strong> "${val}" supports Business eSIM (make sure your phone is carrier-unlocked).`;
+        esimOverrideWrapEl.style.display = 'none';
+      } else {
+        esimCompatible = false;
+        esimCheckStatusEl.style.display = 'block';
+        esimCheckStatusEl.style.background = '#fffbeb';
+        esimCheckStatusEl.style.border = '1px solid #fde68a';
+        esimCheckStatusEl.style.color = '#92400e';
+        esimCheckStatusEl.innerHTML = `<strong>Could not confirm "${val}" automatically.</strong> Dial <strong>*#06#</strong> on your phone to verify an EID number, check the override box below, or switch to a Virtual Business Number.`;
+        esimOverrideWrapEl.style.display = 'block';
+      }
+    }
+
+    function syncPhoneAddonUi() {
+      const enabled = Boolean(addBusinessPhoneEl && addBusinessPhoneEl.checked);
+      phoneAddonConfigEl.style.display = enabled ? 'block' : 'none';
+      const lineType = (document.querySelector('input[name="phoneLineType"]:checked') || {}).value || 'esim';
+      esimCheckerBoxEl.style.display = (enabled && lineType === 'esim') ? 'block' : 'none';
+      step1PhoneErrorEl.style.display = 'none';
+    }
+
+    function validateStep1Phone() {
+      if (!addBusinessPhoneEl || !addBusinessPhoneEl.checked) return true;
+      const lineType = (document.querySelector('input[name="phoneLineType"]:checked') || {}).value || 'esim';
+      if (lineType === 'virtual') return true;
+      evaluateEsimCompatibility();
+      if (esimCompatible || (esimOverrideCheckEl && esimOverrideCheckEl.checked)) {
+        step1PhoneErrorEl.style.display = 'none';
+        return true;
+      }
+      step1PhoneErrorEl.style.display = 'block';
+      step1PhoneErrorEl.textContent = 'Before ordering a Business eSIM, please enter an eSIM-compatible phone model above, check the override confirmation, or switch to a Virtual Business Number.';
+      esimOverrideWrapEl.style.display = 'block';
+      esimDeviceModelEl.focus();
+      return false;
+    }
+
+    if (addBusinessPhoneEl) addBusinessPhoneEl.addEventListener('change', syncPhoneAddonUi);
+    document.querySelectorAll('input[name="phoneLineType"]').forEach(r => r.addEventListener('change', syncPhoneAddonUi));
+    if (esimDeviceModelEl) esimDeviceModelEl.addEventListener('input', evaluateEsimCompatibility);
+    const switchToVirtualBtn = document.getElementById('switchToVirtualBtn');
+    if (switchToVirtualBtn) {
+      switchToVirtualBtn.addEventListener('click', () => {
+        const vRadio = document.querySelector('input[name="phoneLineType"][value="virtual"]');
+        if (vRadio) vRadio.checked = true;
+        syncPhoneAddonUi();
+      });
+    }
+
     document.getElementById('tabStep1').addEventListener('click', () => setStep(1));
-    document.getElementById('tabStep2').addEventListener('click', () => setStep(2));
+    document.getElementById('tabStep2').addEventListener('click', () => {
+      if (validateStep1Phone()) setStep(2);
+    });
     document.getElementById('tabStep3').addEventListener('click', () => {
+      if (!validateStep1Phone()) { setStep(1); return; }
       if (validateStep2()) setStep(3);
       else setStep(2);
     });
 
-    document.getElementById('nextToStep2').addEventListener('click', () => setStep(2));
+    document.getElementById('nextToStep2').addEventListener('click', () => {
+      if (validateStep1Phone()) setStep(2);
+    });
     document.getElementById('backToStep1').addEventListener('click', () => setStep(1));
     document.getElementById('nextToStep3').addEventListener('click', () => {
       if (validateStep2()) setStep(3);
